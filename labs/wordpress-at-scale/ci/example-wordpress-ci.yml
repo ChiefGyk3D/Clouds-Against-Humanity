@@ -18,7 +18,7 @@ permissions: {}
 jobs:
   security:
     # Secret scanning, CodeQL for the workflows, dependency review. Pin = commit; comment = version.
-    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/security.yml@9e0d7b2e7e8530e2b1bb200ecb4fbf6de021881f # v1.38.0
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/security.yml@5c1a813d8ad21adf845d221c59d17ce9406d5e53 # v1.41.0
     permissions:
       contents: read
       security-events: write
@@ -29,9 +29,10 @@ jobs:
 
   scripts:
     # shellcheck and shfmt over the deploy scripts.
-    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/bash-ci.yml@9e0d7b2e7e8530e2b1bb200ecb4fbf6de021881f # v1.38.0
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/bash-ci.yml@5c1a813d8ad21adf845d221c59d17ce9406d5e53 # v1.41.0
     permissions:
       contents: read
+      pull-requests: read
       id-token: write
 
   php:
@@ -119,7 +120,8 @@ jobs:
         with:
           name: release
       - name: Promote the SAME artifact, then smoke test; on failure switch 'current' back
-        run: echo "promote: same checksum as staging, switch 'current', smoke test, rollback if it fails"
+        run: |
+          echo "promote: same checksum as staging, switch 'current', smoke test, rollback if it fails"
 
   ci-green:
     name: CI green

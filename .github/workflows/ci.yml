@@ -22,7 +22,7 @@ jobs:
       # opa fmt, check --strict and test over the Spacelift push policy.
       policy-directories: .spacelift/policies
       # The workflow-lint job installs pyflakes with pipx. The tofu-ci default
-      # allow-list at v1.38.0 already includes pypi.org and
+      # allow-list at v1.41.0 already includes pypi.org and
       # files.pythonhosted.org, so no extra endpoints are needed.
 
   python:
