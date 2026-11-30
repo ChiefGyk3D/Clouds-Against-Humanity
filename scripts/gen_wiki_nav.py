@@ -336,13 +336,18 @@ def _related_problems(where: str, page: object, related: object, listed: set[str
 
 
 def _series_problems(manifest: dict) -> list[str]:
-    """A series is one run of neighboring pages of ONE group: the sidebar folds it into a single line."""
+    """A series is one run of neighboring pages of ONE group, in display order (a sorted group is title-sorted):
+    the sidebar folds it into a single line."""
     problems: list[str] = []
     home: dict[str, str] = {}
+    sorted_ids = {g.get("id") for g in groups_of(manifest) if isinstance(g, dict) and g.get("order") == "sorted"}
     for gid, group_entries in (manifest.get("pages") or {}).items():
         previous = None
         closed: set[str] = set()
-        for e in group_entries or []:
+        shown = list(group_entries or [])
+        if gid in sorted_ids and all(isinstance(e, dict) and isinstance(e.get("title"), str) for e in shown):
+            shown.sort(key=lambda e: e["title"].casefold())  # the display order entries() gives, which the sidebar folds
+        for e in shown:
             name = e.get("series") if isinstance(e, dict) else None
             name = name if isinstance(name, str) else None
             if name != previous and previous is not None:

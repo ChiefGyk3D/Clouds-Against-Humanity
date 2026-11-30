@@ -1180,3 +1180,30 @@ def test_the_committed_manifest_is_the_directory():
     assert (WIKI / "_nav" / "index.yaml").is_file() and not (WIKI / "_nav.yaml").exists()
     group_ids = {g["id"] for g in manifest()["groups"]}
     assert {p.stem for p in (WIKI / "_nav").glob("*.yaml")} - {"index"} <= group_ids
+
+
+def sorted_group_manifest(rows: list[tuple[str, bool]]) -> dict:
+    """The sorted `ref` group with the given (title, in the series S) rows in file order; page name = title."""
+    m = minimal()
+    m["pages"]["ref"] = [
+        {"page": t, "title": t, "audience": "builder", "desc": "A page.", **({"series": "S"} if in_series else {})}
+        for t, in_series in rows
+    ]
+    return m
+
+
+def contiguity_problems(m: dict) -> list[str]:
+    names = {e["page"] for rows in m["pages"].values() for e in rows}
+    return [p for p in gwn.validate(m, names) if "contiguous" in p]
+
+
+def test_series_contiguity_is_checked_in_display_order_of_a_sorted_group():
+    # Adjacent in the file, split once the group is title-sorted (Aa, Ab, Bb): rejected.
+    split = sorted_group_manifest([("Aa", True), ("Bb", True), ("Ab", False)])
+    assert contiguity_problems(split), "a series split by title sorting must be rejected"
+    # Split in the file, one run once the group is title-sorted (Aa, Bb, Cc): accepted.
+    joined = sorted_group_manifest([("Aa", True), ("Cc", False), ("Bb", True)])
+    assert contiguity_problems(joined) == []
+    # A curated group keeps the file order: the same rows are split there.
+    joined["groups"][2]["order"] = "curated"
+    assert contiguity_problems(joined)

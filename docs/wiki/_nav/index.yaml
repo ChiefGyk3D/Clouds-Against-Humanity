@@ -45,7 +45,7 @@
 #             breadcrumbs still list every page. The pages of a series must follow one another
 #             inside one group; the check fails otherwise.
 #   related   optional list of 3 to 6 page names (issue #417): the pages the "Related pages" list at
-#             the bottom of this page shows, in this order. Each must exist in this file, none may be
+#             the bottom of this page shows, in this order. Each must exist in the manifest, none may be
 #             the page itself and none may repeat. Choose pages the prose already points to or that
 #             answer the next question a reader has; cross-track links are the point. A page with no
 #             `related` list gets the fallback rule below.
@@ -54,7 +54,7 @@
 # (scripts/gen-wiki.sh, through scripts/gen_wiki_nav.py --publish-to) writes two blocks on every
 # published page except Home, Contents, the special pages and the pages another generator writes whole
 # (the status, growth and settings pages). They are NOT stored in docs/wiki/*.md, so adding a page
-# changes this file, Reading-Order, the Glossary, Contents and the sidebar, and no other lesson. Each is between a BEGIN GENERATED PAGE NAV and an END GENERATED PAGE NAV line (a
+# changes its group file in docs/wiki/_nav/, Reading-Order, the Glossary, Contents and the sidebar, and no other lesson. Each is between a BEGIN GENERATED PAGE NAV and an END GENERATED PAGE NAV line (a
 # "top" pair and a "bottom" pair). The top block sits after the page's first heading and its leading
 # quote banners; it holds the breadcrumb (Home, the group, the page) and Previous and Next. The
 # bottom block (end of the page) repeats Previous and Next, lists the group's pages (folded by
@@ -79,7 +79,7 @@
 # Home page map: the generator also writes, on Home, a "Start here" line per kind of reader
 # (the `readers` list at the bottom of this file), a line per topic track and per goal (the
 # `goals` list at the bottom) and every page grouped like Contents with its desc. A page
-# missing from this file cannot be left off Home, and a test fails if the generated block is
+# missing from the manifest cannot be left off Home, and a test fails if the generated block is
 # stale.
 #
 # Groups: `curated` groups keep the order written here (a reading order); `sorted` groups
