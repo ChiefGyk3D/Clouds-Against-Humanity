@@ -969,6 +969,13 @@ TRACKS = {
 TRACK_ORDER = ["foundations", "tools", "defend", "privacy", "grc", "build"]
 
 
+def _series_leader(m: dict, gid: str, page: str) -> str | None:
+    """The first page of the series that `page` belongs to (issue #562), or None when it is in no series."""
+    rows = gwn.entries(m, gid)
+    name = next((e.get("series") for e in rows if e["page"] == page), None)
+    return next((e["page"] for e in rows if name and e.get("series") == name), None)
+
+
 def track_problems(m: dict) -> list[str]:
     """Every way the manifest fails the five-track layout: a track missing or mis-shaped, or a named page not in it."""
     problems = []
@@ -985,6 +992,9 @@ def track_problems(m: dict) -> list[str]:
         names = [e["page"] for e in gwn.entries(m, gid)]
         for prefix in prefixes:
             hits = [n for n in names if n.startswith(prefix)]
+            # The later parts of a split lesson are not a second page: drop a hit whose series leader is also a hit.
+            followers = series_followers(m, gid)
+            hits = [n for n in hits if not (n in followers and _series_leader(m, gid, n) in hits)]
             if len(hits) != 1:
                 problems.append(f"{gid}: {prefix} matches {len(hits)} pages")
     return problems

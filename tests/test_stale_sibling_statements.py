@@ -39,6 +39,12 @@ STALE = {
 TRACK = ("OpenTofu-From-Zero", "Plans-State-Drift-and-Recovery", "Build-and-Destroy-Stack-Per-Service")
 
 
+def lesson_text(stem: str) -> str:
+    """The lesson's page and, when it was split into parts (issue #562), every part: stale phrases may sit in any."""
+    paths = [WIKI / f"{stem}.md", *sorted(WIKI.glob(f"{stem}-Part-*.md"))]
+    return "\n".join(page_text(path) for path in paths)
+
+
 def stale_phrases(body: str, phrases: tuple[str, ...]) -> list[str]:
     return [p for p in phrases if p in body]
 
@@ -48,7 +54,8 @@ def test_no_page_still_says_its_existing_siblings_may_not_exist():
     for stem, phrases in STALE.items():
         path = WIKI / f"{stem}.md"
         assert path.is_file(), stem
-        assert not stale_phrases(page_text(path), phrases), (stem, stale_phrases(page_text(path), phrases))
+        body = lesson_text(stem)
+        assert not stale_phrases(body, phrases), (stem, stale_phrases(body, phrases))
 
 
 def test_spacelift_from_zero_links_the_other_lessons_of_its_track():
@@ -57,6 +64,14 @@ def test_spacelift_from_zero_links_the_other_lessons_of_its_track():
     for stem in TRACK:
         assert stem in links, f"{stem} exists and must be linked"
         assert (WIKI / f"{stem}.md").is_file(), stem
+
+
+def test_a_split_lesson_is_checked_in_every_part():
+    assert len(list(WIKI.glob("Plans-State-Drift-and-Recovery-Part-*.md"))) >= 3, "the split lesson has no parts"
+    whole = lesson_text("Plans-State-Drift-and-Recovery")
+    for path in WIKI.glob("Plans-State-Drift-and-Recovery-Part-*.md"):
+        assert page_text(path) in whole, path.name
+    assert "Exercise 11" in whole and "Claims register" in whole, "the last part is not read"
 
 
 def test_the_guard_bites():
