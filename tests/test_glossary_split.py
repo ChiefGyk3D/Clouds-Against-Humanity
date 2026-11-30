@@ -13,6 +13,29 @@ from wikitext import glossary_pages
 WIKI = Path(__file__).resolve().parent.parent / "docs" / "wiki"
 SIZE_CAP = 40_000  # bytes; the single page was 300 KB
 ROW = re.compile(r"^\| \*\*", re.MULTILINE)
+UNESCAPED_PIPE = re.compile(r"(?<!\\)\|")
+
+
+def initial(row: str) -> str:
+    """The letter a term row is filed under: its first character upper-cased; digits, dots and backticks go to A."""
+    first = re.match(r"\| \*\*(.)", row).group(1).upper()
+    return first if first.isalpha() else "A"
+
+
+def page_range(page: Path) -> tuple[str, str]:
+    """The first and last letter a letter page covers, from its name: Glossary-A-B.md is A to B, Glossary-C.md is C."""
+    letters = page.stem.removeprefix("Glossary-").split("-")
+    return letters[0], letters[-1]
+
+
+def row_problems(page_name: str, lo: str, hi: str, row: str) -> list[str]:
+    """A term row must have exactly two cells (three unescaped pipes) and sit on the page for its initial."""
+    problems = []
+    if len(UNESCAPED_PIPE.findall(row)) != 3:
+        problems.append(f"{page_name}: row has other than two cells: {row[:50]}")
+    if not lo <= initial(row) <= hi:
+        problems.append(f"{page_name}: {row[:30]} belongs on the page for {initial(row)}")
+    return problems
 
 
 def letter_pages(wiki: Path) -> list[Path]:
@@ -62,3 +85,23 @@ def test_the_guard_bites(tmp_path):
     assert any("over the 100 byte cap" in p for p in split_problems(tmp_path, cap=100))
     (tmp_path / "Glossary.md").write_text("# Glossary\n\n| **a** | x |\n", encoding="utf-8")
     assert any("holds term rows" in p for p in split_problems(tmp_path))
+
+
+def test_every_row_has_two_cells_and_sits_on_the_page_for_its_initial():
+    problems = []
+    for page in letter_pages(WIKI):
+        lo, hi = page_range(page)
+        for line in page.read_text(encoding="utf-8").splitlines():
+            if line.startswith("| **"):
+                problems += row_problems(page.name, lo, hi, line)
+    assert problems == []
+
+
+def test_the_row_checks_bite():
+    good = "| **Cron** | A scheduler. [Page](P.md#a) |"
+    assert row_problems("Glossary-C.md", "C", "C", good) == []
+    assert row_problems("Glossary-C.md", "C", "C", good + "; more |") != []
+    assert row_problems("Glossary-C.md", "C", "C", good.replace("A scheduler", "a \\| b")) == []
+    assert row_problems("Glossary-D-E.md", "D", "E", good) != []
+    assert row_problems("Glossary-A-B.md", "A", "B", "| **.env file** | x |") == []
+    assert row_problems("Glossary-C.md", "C", "C", "| **.env file** | x |") != []
