@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+# Page entries of the core group; the fields are explained in index.yaml.
+- {page: Start-Here-If-You-Are-New, title: "Start here if you are new", audience: "newcomer", desc: "Maps homelab ideas to cloud ideas and sets where zero is, for readers new to cloud, Terraform and zero trust."}
+- {page: What-Is-the-Cloud, title: "What is the cloud", audience: "newcomer", desc: "What you rent in the cloud, why it has a public address and who is responsible for what, for newcomers."}
+- {page: Networking-Basics-for-This-Project, title: "Networking basics", audience: "newcomer", desc: "Addresses, ports, firewalls and why a machine can have a public address and still be unreachable, for newcomers."}
+- {page: Identity-Secrets-and-Zero-Trust-Basics, title: "Identity, secrets, zero trust", audience: "newcomer", desc: "What passwords, tokens and keys are, why they leak and the habits that stop it, for newcomers."}
+- {page: What-Is-Infrastructure-as-Code, title: "Infrastructure as code", audience: "newcomer", desc: "Why infrastructure is written as code, with plan, apply, state and drift, for anyone who has rebuilt a machine by hand."}
+- {page: Git-GitHub-and-Pull-Requests, title: "Git and pull requests", audience: "newcomer", desc: "How a change is proposed, checked by automated tests, reviewed and merged, for newcomers to git."}
+- {page: Containers-and-Docker-Basics, title: "Containers and Docker (optional)", audience: "newcomer", desc: "The ideas under Docker and why moving Pi-style containers to the cloud exposes hidden assumptions; optional, for stage 3 readers."}
+- {page: How-Money-Works-in-the-Cloud, title: "How money works", audience: "newcomer", desc: "What costs money, how bills get out of hand and how the cost gate prevents it, for anyone about to rent cloud resources."}
+- {page: Enterprise-Engineering-Habits, title: "Enterprise habits", audience: "newcomer", desc: "Why a tiny lab does things the hard way and which habits to take home, for readers finishing the primers."}
+- {page: Architecture-Overview, title: "Architecture overview", audience: "everyone", desc: "The data plane and the control plane and which arrows carry secrets, for anyone starting the core path proper."}
+- {page: Why-ZTNA-Not-a-VPN, title: "Why ZTNA and not a VPN", audience: "everyone", desc: "Why this project has no VPN, bastion or open port, and where that reasoning stops holding, for anyone weighing the choice."}
+- {page: Twingate, title: "Twingate", audience: "everyone", desc: "The connectors, resources and groups that are the only way into a droplet here, and why there are two connectors."}
+- {page: DigitalOcean-Network-and-Firewalls, title: "DigitalOcean network and firewalls", audience: "everyone", desc: "Why a droplet's public address cannot be removed and how a tag-attached cloud firewall makes it silent from first boot."}
+- {page: Droplet-Hardening, title: "Droplet hardening", audience: "everyone", desc: "What cloud-init does to a connector on first boot, before any human could log in, so the firewall is never the only control."}
+- {page: OpenTofu-Stacks-and-Modules, title: "OpenTofu, stacks and modules", audience: "everyone", desc: "Why every resource is declared in OpenTofu and why the code is split into layered stacks and modules."}
+- {page: Spacelift, title: "Spacelift", audience: "everyone", desc: "Where plan and apply actually run, who approves them, and why nothing applies from a laptop or from GitHub Actions."}
+- {page: Doppler-and-Secrets, title: "Doppler and secrets", audience: "everyone", desc: "Where every real value lives, how it reaches a run and how to rotate it, because nothing in the repository is a credential."}
+- {page: CI-Tests-and-Cost-Gate, title: "CI, tests and the cost gate", audience: "everyone", desc: "The checks every pull request runs, the single CI green gate that guards merging, and the cost gate that stops surprise bills."}
+- {page: Threat-Model, title: "Threat model", audience: "everyone", desc: "The assets, adversaries, trust boundaries and deliberately accepted risks, sized to a one-operator lab."}
+- {page: Lessons-Learned, title: "Lessons learned", audience: "everyone", desc: "What broke during the build, what was really going on and what fixed it, for anyone who wants to skip the lost evenings."}
+- {page: Roadmap, title: "Roadmap", audience: "everyone", desc: "The stages from 0 onward, what is built and applied, what is built but unapplied and what is deliberately not planned."}

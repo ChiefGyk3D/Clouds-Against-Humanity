@@ -2,7 +2,7 @@
 """The wiki navigation manifest, Contents page and sidebar (issue #249).
 
 What is proved:
-- every wiki page is in docs/wiki/_nav.yaml exactly once, and every entry names a page that
+- every wiki page is in docs/wiki/_nav/ exactly once, and every entry names a page that
   exists (no orphans, no dead entries, no duplicates);
 - Contents.md and _Sidebar.md are exactly what gen_wiki_nav.py renders, so they are
   reproducible and --check passes on the committed files;
@@ -26,6 +26,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import gen_wiki_nav as gwn
+from wikitext import nav_text
 
 WIKI = ROOT / "docs" / "wiki"
 SIDEBAR_LINE_BUDGET = 230
@@ -123,7 +124,7 @@ def test_pages_that_call_themselves_unverified_drafts_are_marked_draft():
 
 
 def test_no_em_dashes_or_british_spellings_in_the_manifest():
-    text = (WIKI / "_nav.yaml").read_text()
+    text = nav_text(WIKI)
     assert "—" not in text and "–" not in text
     for word in ("defence", "colour", "behaviour", "licence", "analyse", "organise", "centre", "catalogue"):
         assert word not in text.lower(), word
@@ -251,8 +252,8 @@ def test_the_publisher_copies_the_generated_pages_unchanged_in_kind():
     script = (ROOT / "scripts" / "gen-wiki.sh").read_text()
     assert publish_loop_head(script).startswith('for page in "$pages_src"/*.md')
     assert pages_src_assignments(script) == ["pages_src=$src", "pages_src=$stage"]
-    assert '--publish-to "$stage"' in script and '[ -f "$src/_nav.yaml" ]' in script
-    assert not (WIKI / "_nav.yaml").name.endswith(".md")
+    assert '--publish-to "$stage"' in script and '[ -d "$src/_nav" ]' in script
+    assert (WIKI / "_nav" / "index.yaml").is_file() and not (WIKI / "_nav.yaml").exists()
 
 
 def test_the_publish_loop_check_bites():
@@ -1065,3 +1066,117 @@ def test_the_goals_list_is_validated():
     assert any("goals:" in p for p in gwn.validate(m, MINIMAL_PAGES))
     del m["goals"]
     assert "by topic track and by goal" not in gwn.render_home_map(m)
+
+
+# -- the directory manifest and the series field (issue #559) ------------------------------------
+
+
+def write_nav_dir(wiki: Path, m: dict) -> None:
+    """Write a manifest the way docs/wiki/_nav/ holds it: index.yaml plus one page list per group."""
+    import yaml
+
+    nav = wiki / "_nav"
+    nav.mkdir(parents=True)
+    index = {k: v for k, v in m.items() if k != "pages"}
+    (nav / "index.yaml").write_text(yaml.safe_dump(index), encoding="utf-8")
+    for gid, listed in m["pages"].items():
+        (nav / f"{gid}.yaml").write_text(yaml.safe_dump(listed), encoding="utf-8")
+
+
+def series_manifest() -> dict:
+    m = minimal()
+    m["groups"].append({"id": "trk", "title": "A track", "order": "curated", "numbered": True, "track": True})
+    row = {"audience": "builder", "desc": "A part."}
+    m["pages"]["trk"] = [
+        {"page": "Solo", "title": "Solo", **row},
+        {"page": "P1", "title": "Part one", "series": "The series", "status": "draft", **row},
+        {"page": "P2", "title": "Part two", "series": "The series", **row},
+        {"page": "P3", "title": "Part three", "series": "The series", **row},
+        {"page": "Last", "title": "Last", **row},
+    ]
+    return m
+
+
+SERIES_PAGES = MINIMAL_PAGES | {"Solo", "P1", "P2", "P3", "Last"}
+
+
+def test_the_directory_loader_reads_index_plus_one_file_per_group(tmp_path):
+    wiki = tmp_path / "docs" / "wiki"
+    m = minimal()
+    write_nav_dir(wiki, m)
+    loaded = gwn.read_manifest(tmp_path)
+    assert loaded == m
+    assert gwn.validate(loaded, MINIMAL_PAGES) == []
+
+
+def test_the_directory_loader_refuses_a_file_that_is_not_a_group_and_pages_in_the_index(tmp_path):
+    wiki = tmp_path / "docs" / "wiki"
+    write_nav_dir(wiki, minimal())
+    (wiki / "_nav" / "typo.yaml").write_text("- {page: X, title: X}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="typo.yaml"):
+        gwn.read_manifest(tmp_path)
+    (wiki / "_nav" / "typo.yaml").unlink()
+    (wiki / "_nav" / "ref.yaml").write_text("page: not a list\n", encoding="utf-8")
+    with pytest.raises(TypeError):
+        gwn.read_manifest(tmp_path)
+    (wiki / "_nav" / "index.yaml").write_text("groups: []\npages: {}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="pages"):
+        gwn.read_manifest(tmp_path)
+
+
+def test_the_directory_loader_rejects_a_repeated_key_in_a_group_file(tmp_path):
+    wiki = tmp_path / "docs" / "wiki"
+    write_nav_dir(wiki, minimal())
+    (wiki / "_nav" / "ref.yaml").write_text("- {page: X, page: Y}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate key"):
+        gwn.read_manifest(tmp_path)
+
+
+def test_a_series_folds_into_one_sidebar_line_but_contents_and_navigation_keep_every_page():
+    m = series_manifest()
+    assert gwn.validate(m, SERIES_PAGES) == []
+    side = gwn.render_sidebar(m)
+    assert "[The series](P1.md)" in side
+    for gone in ("(P2.md)", "(P3.md)", "Part one", "Part two"):
+        assert gone not in side
+    assert "(draft)" not in side.split("A track")[1]  # the folded line carries no member's status
+    assert "[Solo](Solo.md)" in side and "[Last](Last.md)" in side
+    assert side.index("[Solo]") < side.index("[The series]") < side.index("[Last]")
+    contents = gwn.render_contents(m)
+    for page in ("P1", "P2", "P3"):
+        assert f"({page}.md)" in contents
+    nav = gwn.render_page_nav(m, "P2")
+    assert "Previous: [Part one](P1.md)" in nav["top"] and "Next: [Part three](P3.md)" in nav["top"]
+
+
+def test_a_series_is_pinned_when_any_member_is_pinned_and_without_series_every_page_is_listed():
+    m = series_manifest()
+    m["pages"]["trk"][3]["sidebar"] = True
+    side = gwn.render_sidebar(m)
+    assert side.index("[The series]") < side.index("[Solo]")
+    plain = series_manifest()
+    for e in plain["pages"]["trk"]:
+        e.pop("series", None)
+    flat = gwn.render_sidebar(plain)
+    assert all(f"({p}.md)" in flat for p in ("P1", "P2", "P3"))
+
+
+def test_a_series_must_be_contiguous_and_inside_one_group():
+    m = series_manifest()
+    trk = m["pages"]["trk"]
+    trk[2], trk[4] = trk[4], trk[2]  # P1, Last, P3, Solo..., the series is split by a page without it
+    problems = gwn.validate(m, SERIES_PAGES)
+    assert any("not contiguous" in p and "The series" in p for p in problems), problems
+    m = series_manifest()
+    m["pages"]["ref"][0]["series"] = "The series"
+    problems = gwn.validate(m, SERIES_PAGES)
+    assert any("one group" in p for p in problems), problems
+    m = series_manifest()
+    m["pages"]["trk"][1]["series"] = "bad | name"
+    assert any("series" in p for p in gwn.validate(m, SERIES_PAGES))
+
+
+def test_the_committed_manifest_is_the_directory():
+    assert (WIKI / "_nav" / "index.yaml").is_file() and not (WIKI / "_nav.yaml").exists()
+    group_ids = {g["id"] for g in manifest()["groups"]}
+    assert {p.stem for p in (WIKI / "_nav").glob("*.yaml")} - {"index"} <= group_ids

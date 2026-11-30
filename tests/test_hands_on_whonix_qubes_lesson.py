@@ -15,7 +15,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from wikitext import page_text
+from wikitext import nav_text, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -269,7 +269,7 @@ def test_no_capped_lesson_is_linked():
 
 
 def test_the_lesson_is_registered_right_after_the_opsec_page_with_a_related_list():
-    nav = (WIKI / "_nav.yaml").read_text(encoding="utf-8")
+    nav = nav_text(WIKI)
     lines = nav.splitlines()
     index = next(i for i, row in enumerate(lines) if f"{{page: {NAME}," in row)
     assert f"{{page: {OPSEC}," in lines[index - 1], "the page sits right after the OPSEC page"

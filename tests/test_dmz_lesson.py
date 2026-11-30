@@ -10,6 +10,8 @@ import shlex
 import subprocess
 from pathlib import Path
 
+from wikitext import nav_text
+
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
 NAME = "The-DMZ-and-Hardening-a-Host-That-Faces-the-Internet.md"
@@ -114,8 +116,9 @@ def test_the_page_uses_no_real_address():
 
 
 def test_the_page_is_registered_everywhere_pages_are():
-    for name in ("_Sidebar.md", "Contents.md", "Reading-Order.md", "Glossary.md", "_nav.yaml"):
+    for name in ("_Sidebar.md", "Contents.md", "Reading-Order.md", "Glossary.md"):
         assert NAME[:-3] in (WIKI / name).read_text(encoding="utf-8") or NAME in (WIKI / name).read_text(encoding="utf-8"), name
+    assert NAME[:-3] in nav_text(WIKI)
 
 
 CHECKLIST = WIKI / "DMZ-Hardening-Checklist.md"
@@ -163,5 +166,6 @@ def test_the_checklist_is_honest_about_the_edge_and_leaks_nothing():
 
 
 def test_the_checklist_is_registered_and_the_lesson_still_names_its_rows():
-    for name in ("Contents.md", "Reading-Order.md", "_nav.yaml"):
+    for name in ("Contents.md", "Reading-Order.md"):
         assert "DMZ-Hardening-Checklist" in (WIKI / name).read_text(encoding="utf-8"), name
+    assert "DMZ-Hardening-Checklist" in nav_text(WIKI)

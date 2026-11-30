@@ -18,9 +18,9 @@
 # Navigation (issue #521): the pages in docs/wiki hold only hand-written text and
 # the contents block of a long page. The previous/next links, the list of the rest
 # of the group and the "In this track: N pages" count are rendered here, from
-# docs/wiki/_nav.yaml, by scripts/gen_wiki_nav.py --publish-to, so adding a page
+# docs/wiki/_nav/, by scripts/gen_wiki_nav.py --publish-to, so adding a page
 # does not rewrite its neighbors. That needs python3 with PyYAML (the Wiki
-# workflow installs it). A tree with no _nav.yaml (a scratch tree in a test) is
+# workflow installs it). A tree with no _nav directory (a scratch tree in a test) is
 # published as written.
 #
 # What it changes in each page: relative links such as (Twingate.md) or
@@ -130,11 +130,11 @@ BEGIN { fence = 0; prev_blank = 1; inlist = 0 }
 # Pages with their navigation blocks go to a staging directory; the link rewrite
 # below reads from there. Without a manifest the pages are read as written.
 pages_src=$src
-if [ -f "$src/_nav.yaml" ]; then
+if [ -d "$src/_nav" ] || [ -f "$src/_nav.yaml" ]; then
   stage=$(mktemp -d)
   trap 'rm -rf "$stage"' EXIT
   python3 -I "$repo_root/scripts/gen_wiki_nav.py" --root "$repo_root" --publish-to "$stage" >&2 \
-    || die "could not render the page navigation from docs/wiki/_nav.yaml"
+    || die "could not render the page navigation from docs/wiki/_nav/"
   pages_src=$stage
 fi
 

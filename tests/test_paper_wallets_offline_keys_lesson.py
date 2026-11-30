@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 from test_wiki_page_nav import published
-from wikitext import page_text
+from wikitext import nav_text, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -224,7 +224,7 @@ def test_the_page_links_the_pages_it_extends_and_the_setups_it_uses():
 
 
 def test_the_lesson_is_registered_in_the_manifest_in_the_cryptocurrency_track_in_order():
-    nav = (WIKI / "_nav.yaml").read_text(encoding="utf-8")
+    nav = nav_text(WIKI)
     lines = nav.splitlines()
     mine = next(i for i, row in enumerate(lines) if f"page: {NAME}," in row)
     wallets = next(i for i, row in enumerate(lines) if f"page: {WALLETS}," in row)

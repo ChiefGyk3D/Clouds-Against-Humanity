@@ -11,6 +11,8 @@ import json
 import re
 from pathlib import Path
 
+from wikitext import nav_text
+
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
 NAME = "How-Tor-Works-in-Depth-Circuits-Relays-Directory-Authorities-and-Onion-Services"
@@ -98,7 +100,7 @@ def test_the_other_series_pages_are_linked_now_that_they_exist():
 
 
 def test_the_lesson_is_registered_in_contents_reading_order_and_nav():
-    nav = (WIKI / "_nav.yaml").read_text(encoding="utf-8")
+    nav = nav_text(WIKI)
     assert f"page: {NAME}," in nav
     for special in ("Contents.md", "Reading-Order.md"):
         assert f"{NAME}.md" in (WIKI / special).read_text(encoding="utf-8"), special

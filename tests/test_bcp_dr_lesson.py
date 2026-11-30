@@ -12,6 +12,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from wikitext import nav_text
+
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
 NAME = "Business-Continuity-and-Disaster-Recovery-BCP-and-DR"
@@ -81,7 +83,7 @@ def test_every_linked_wiki_page_exists():
 
 
 def test_the_lesson_is_registered_everywhere():
-    nav = (WIKI / "_nav.yaml").read_text(encoding="utf-8")
+    nav = nav_text(WIKI)
     assert f"page: {NAME}," in nav and 'status: "draft"' in nav.split(f"page: {NAME},")[1].split("\n")[0]
     for special in ("Contents.md", "Reading-Order.md"):
         assert f"{NAME}.md" in (WIKI / special).read_text(encoding="utf-8"), special

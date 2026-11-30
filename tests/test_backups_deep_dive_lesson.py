@@ -14,6 +14,8 @@ import subprocess
 import textwrap
 from pathlib import Path
 
+from wikitext import nav_text
+
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -210,7 +212,7 @@ def test_the_common_mistakes_table_names_the_raid_is_a_backup_mistake():
 
 
 def test_the_lesson_is_registered_in_contents_and_reading_order_not_the_sidebar():
-    nav = (WIKI / "_nav.yaml").read_text(encoding="utf-8")
+    nav = nav_text(WIKI)
     entry = nav.split(f"page: {NAME},")[1].split("\n")[0]
     assert 'status: "draft"' in entry
     assert "sidebar" not in entry, "new lessons are reached from Contents and Reading Order, not the sidebar"

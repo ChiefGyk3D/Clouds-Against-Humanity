@@ -11,7 +11,7 @@ config keys (all optional):
   addresses_extra     address-shaped strings added to the shared defaults (a version number, a documented lab net).
   addresses_require   addresses that must appear (so the address guard cannot go vacuous).
   min_register_rows, min_links, min_glossary_rows   thresholds; 0 glossary rows means the page has no glossary terms.
-  nav_contains        text the page's _nav.yaml line must carry (its status and subgroup).
+  nav_contains        text the page's docs/wiki/_nav/ line must carry (its status and subgroup).
   nav_places_skip     navigation files that do not list the page, with the reason in a comment.
   unrun_marks_extra   extra words that count as the page's mark for what was not run (the page names its own).
   must_link, must_link_prefix   pages (or page-name prefixes) the lesson must link, as links, never as plain text.
@@ -29,7 +29,7 @@ DEFAULTS = {
     "min_glossary_rows": 1,
 }
 
-# Pages whose _nav.yaml entry carries a `status` but that have no `## Claims register`: the cloud-provider pages, the
+# Pages whose docs/wiki/_nav/ entry carries a `status` but that have no `## Claims register`: the cloud-provider pages, the
 # telemetry pages and a few runbooks. They are not lessons of this form, so the discovery rule leaves them out. The
 # list is explicit so that a lesson which LOSES its register is a named failure and not a silent drop from the suite.
 NO_REGISTER = (

@@ -16,6 +16,8 @@ import sys
 import textwrap
 from pathlib import Path
 
+from wikitext import nav_text
+
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
 NAME = "RAID-Levels-Parity-Rebuilds-and-Why-RAID-Is-Continuity-Not-a-Backup"
@@ -295,7 +297,7 @@ def test_the_blast_radius_lesson_is_named_in_plain_text_so_its_link_cap_holds():
 
 
 def test_the_lesson_is_registered_in_nav_contents_reading_order_home_and_sidebar():
-    nav = (WIKI / "_nav.yaml").read_text(encoding="utf-8")
+    nav = nav_text(WIKI)
     line = next(row for row in nav.splitlines() if f"page: {NAME}," in row)
     assert 'status: "draft"' in line and 'subgroup: "Continuity, backups and recovery"' in line
     for special in ("Contents.md", "Reading-Order.md", "Home.md", "_Sidebar.md"):

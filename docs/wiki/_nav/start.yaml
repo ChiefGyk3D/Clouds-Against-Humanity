@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Page entries of the start group; the fields are explained in index.yaml.
+- {page: Home, title: "Home", audience: "everyone", desc: "The front door: what the project is, which path fits you, and a short diagram of how it fits together."}
+- {page: Contents, title: "Contents", audience: "everyone", desc: "Every wiki page once, grouped by theme, with what it is for and who it is for."}
+- {page: Reading-Order, title: "Reading order", audience: "everyone", desc: "The core path and every other track as numbered tables with time estimates and checkpoints, for anyone choosing what to read next."}
+- {page: Why-This-Exists, title: "Why this exists", audience: "everyone", desc: "The author's reasons for building open zero trust education, for anyone who wants to know where it comes from."}
+- {page: Give-Feedback-and-Open-an-Issue, title: "Give feedback", audience: "everyone", desc: "How to report a mistake, an outdated claim or a command that failed, for any reader who spots one."}

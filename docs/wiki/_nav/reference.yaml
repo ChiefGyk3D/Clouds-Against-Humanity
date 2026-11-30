@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Page entries of the reference group; the fields are explained in index.yaml.
+- {page: Glossary, title: "Glossary", audience: "everyone", desc: "Every term the wiki uses in plain language with a pointer to the page that explains it, for all readers.", sidebar: true}
+- {page: Settings-Reference, title: "Settings reference", audience: "builder", desc: "Every tunable setting, where it lives and what values it accepts; generated from docs/settings.json.", sidebar: true}
+- {page: Terraform-Reference, title: "Terraform reference", audience: "engineer", desc: "Every variable, resource, data source, module call and output, file by file with the reason it exists, for engineers."}
+- {page: Troubleshooting-Index, title: "Troubleshooting index", audience: "everyone", desc: "A lookup table from a symptom or error message to the page that has the fix, for anyone stuck.", sidebar: true}

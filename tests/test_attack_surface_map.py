@@ -8,6 +8,8 @@ is not in it, teaches the wrong thing.
 import re
 from pathlib import Path
 
+from wikitext import nav_text
+
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
 NAME = "Attack-Surface-Map-Layer-by-Layer"
@@ -110,5 +112,6 @@ def test_the_page_uses_no_real_address():
 
 
 def test_the_page_is_registered_everywhere_pages_are():
-    for name in ("Contents.md", "Reading-Order.md", "Glossary.md", "_nav.yaml"):
+    for name in ("Contents.md", "Reading-Order.md", "Glossary.md"):
         assert NAME in (WIKI / name).read_text(encoding="utf-8"), name
+    assert NAME in nav_text(WIKI)

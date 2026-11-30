@@ -14,6 +14,8 @@ import re
 import struct
 from pathlib import Path
 
+from wikitext import nav_text
+
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
 NAME = "Blockchain-Fundamentals-Hashes-Blocks-Nodes-Consensus-and-Forks"
@@ -158,7 +160,7 @@ def test_the_page_links_the_existing_lessons_and_the_set_siblings_now_that_they_
 
 
 def test_the_lesson_is_registered_in_contents_reading_order_and_nav():
-    nav = (WIKI / "_nav.yaml").read_text(encoding="utf-8")
+    nav = nav_text(WIKI)
     assert f"page: {NAME}," in nav
     for special in ("Contents.md", "Reading-Order.md", "Home.md", "_Sidebar.md"):
         assert f"{NAME}.md" in (WIKI / special).read_text(encoding="utf-8"), special

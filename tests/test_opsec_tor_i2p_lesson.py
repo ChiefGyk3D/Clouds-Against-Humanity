@@ -16,7 +16,7 @@ import json
 import re
 from pathlib import Path
 
-from wikitext import page_text
+from wikitext import nav_text, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -215,7 +215,7 @@ def test_a_page_with_a_link_cap_is_not_linked():
 
 
 def test_the_lesson_is_registered_in_contents_reading_order_and_nav_after_the_browsing_page():
-    nav = (WIKI / "_nav.yaml").read_text(encoding="utf-8")
+    nav = nav_text(WIKI)
     assert f"page: {NAME}," in nav
     for special in ("Contents.md", "Reading-Order.md"):
         assert f"{NAME}.md" in (WIKI / special).read_text(encoding="utf-8"), special

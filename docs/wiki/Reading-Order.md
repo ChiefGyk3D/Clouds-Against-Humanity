@@ -287,4 +287,4 @@ Operator guides that live in the repository rather than the wiki: [stage 0](http
 
 ## Keeping this page honest
 
-A test (`tests/test_wiki_navigation.py`) fails if a wiki page is in neither the sidebar nor this page, if the sidebar links to a page that does not exist, if a **Next** line names a page that does not exist, or if a page appears twice within one path above. When you add a wiki page, add it to a path here, and add one line for it to `docs/wiki/_nav.yaml` (then run `python -I scripts/gen_wiki_nav.py`, which rewrites [Contents](Contents.md) and the sidebar), in the same pull request.
+A test (`tests/test_wiki_navigation.py`) fails if a wiki page is in neither the sidebar nor this page, if the sidebar links to a page that does not exist, if a **Next** line names a page that does not exist, or if a page appears twice within one path above. When you add a wiki page, add it to a path here, and add one line for it to its group file in `docs/wiki/_nav/` (then run `python -I scripts/gen_wiki_nav.py`, which rewrites [Contents](Contents.md) and the sidebar), in the same pull request.

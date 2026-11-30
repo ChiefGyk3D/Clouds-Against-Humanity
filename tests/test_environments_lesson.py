@@ -14,6 +14,8 @@ import json
 import re
 from pathlib import Path
 
+from wikitext import nav_text
+
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
 PAGE = WIKI / "Environments-and-Promotion-Dev-Staging-Production.md"
@@ -109,4 +111,4 @@ def test_registered_everywhere():
     glossary = (WIKI / "Glossary.md").read_text()
     for term in ("Environment (deployment)", "Promotion", "Staging", "Trunk-based development"):
         assert f"| **{term}** |" in glossary, term
-    assert re.search(r"page: Environments-and-Promotion-Dev-Staging-Production,", (WIKI / "_nav.yaml").read_text())
+    assert re.search(r"page: Environments-and-Promotion-Dev-Staging-Production,", nav_text(WIKI))

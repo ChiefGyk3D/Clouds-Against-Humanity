@@ -10,6 +10,7 @@ contents block (links to the page's own headings); it is stripped too. The strip
 gen_wiki_nav.strip_generated, tested in tests/test_wiki_page_nav.py and tests/test_wiki_page_contents.py.
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -20,3 +21,19 @@ import gen_wiki_nav
 def page_text(path: Path) -> str:
     """The text of a wiki page file with the generated navigation blocks and the contents block removed."""
     return gen_wiki_nav.strip_generated(Path(path).read_text(encoding="utf-8"))
+
+
+def nav_text(wiki: Path) -> str:
+    """The navigation manifest, docs/wiki/_nav/, as one text in the shape the single file used to have: the index head,
+    then `pages:` with `  <group id>:` and its indented `- {page: ...}` lines in group order, then links, readers, goals."""
+    nav = Path(wiki) / "_nav"
+    index = (nav / "index.yaml").read_text(encoding="utf-8")
+    ids = re.findall(r"^  - \{id: ([a-z0-9_-]+),", index, re.MULTILINE)
+    head, sep, tail = index.partition("\nlinks:\n")
+    out = [head, "pages:"]
+    for gid in ids:
+        out.append(f"  {gid}:")
+        file = nav / f"{gid}.yaml"
+        if file.is_file():
+            out += [f"    {line}" for line in file.read_text(encoding="utf-8").splitlines() if line.startswith("- ")]
+    return "\n".join(out) + "\n" + sep + tail

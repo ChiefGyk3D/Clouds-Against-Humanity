@@ -10,7 +10,7 @@ for memory that no source gave, or a claim with no status would each teach or re
 import re
 from pathlib import Path
 
-from wikitext import page_text
+from wikitext import nav_text, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -106,7 +106,7 @@ def test_every_linked_wiki_page_exists_and_the_required_lessons_are_linked():
 
 
 def test_the_lesson_is_registered_everywhere_with_three_to_six_related_pages():
-    nav = (WIKI / "_nav.yaml").read_text(encoding="utf-8")
+    nav = nav_text(WIKI)
     line = next(ln for ln in nav.splitlines() if f"page: {NAME}," in ln)
     assert 'status: "draft"' in line and "subgroup: \"Stage guides and design\"" in line
     related = re.search(r"related: \[([^\]]*)\]", line)

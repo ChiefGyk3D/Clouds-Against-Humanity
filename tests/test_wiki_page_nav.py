@@ -2,7 +2,7 @@
 """The navigation blocks on every published wiki page (issue #417, moved to the publish step by issue #521).
 
 The blocks are not stored in docs/wiki/*.md any more: the publish step (scripts/gen_wiki_nav.py --publish-to, which
-scripts/gen-wiki.sh runs) renders them from docs/wiki/_nav.yaml. The tests below therefore read the PUBLISHED pages
+scripts/gen-wiki.sh runs) renders them from docs/wiki/_nav/. The tests below therefore read the PUBLISHED pages
 for everything about the blocks, and the repository pages only to prove they carry none.
 
 What is proved:

@@ -38,6 +38,6 @@ jobs:
     permissions:
       contents: write  # the publish job only, on main; the generate job holds contents: read
     with:
-      install-command: pip install pyyaml==6.0.2  # gen-wiki.sh renders the page navigation from docs/wiki/_nav.yaml
+      install-command: pip install pyyaml==6.0.2  # gen-wiki.sh renders the page navigation from docs/wiki/_nav/
       generate-command: bash scripts/gen-wiki.sh "$OUT_DIR"
       out-dir: wiki-out

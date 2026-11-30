@@ -17,7 +17,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 from onion_lab_fixtures import Clean, Leaky, serving
-from wikitext import page_text
+from wikitext import nav_text, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -200,7 +200,7 @@ def test_the_page_says_which_web_server_it_chose_and_why():
 
 
 def test_the_lesson_is_registered_in_the_privacy_track_with_a_related_list():
-    nav = (WIKI / "_nav.yaml").read_text(encoding="utf-8")
+    nav = nav_text(WIKI)
     line = next(row for row in nav.splitlines() if f"{{page: {NAME}," in row)
     assert 'status: "draft"' in line
     assert 'subgroup: "Tor, I2P, VPN and browsing"' in line

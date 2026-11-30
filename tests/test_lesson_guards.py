@@ -28,7 +28,7 @@ from pathlib import Path
 
 import pytest
 from lesson_guard_data import DEFAULTS, NO_REGISTER, PAGES
-from wikitext import gen_wiki_nav, page_text
+from wikitext import gen_wiki_nav, nav_text, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -70,9 +70,9 @@ def read(path: Path) -> str:
 
 @functools.cache
 def nav_entries() -> dict[str, str]:
-    """page name -> its _nav.yaml line, for every entry that carries a `status`."""
+    """page name -> its docs/wiki/_nav/ line, for every entry that carries a `status`."""
     found = {}
-    for line in read(WIKI / "_nav.yaml").splitlines():
+    for line in nav_text(WIKI).splitlines():
         m = re.search(r"\bpage: ([^,]+),", line)
         if m and re.search(r'\bstatus: "', line):
             found[m.group(1)] = line
@@ -80,7 +80,7 @@ def nav_entries() -> dict[str, str]:
 
 
 def lesson_pages() -> list[str]:
-    """The discovery rule: a page is a lesson when its _nav.yaml entry carries a `status` AND the page has a
+    """The discovery rule: a page is a lesson when its docs/wiki/_nav/ entry carries a `status` AND the page has a
     `## Claims register` section. Those two together are what every old per-lesson file guarded; the status-only
     pages without a register (the cloud-provider and telemetry pages) are not lessons of this form."""
     names = []
@@ -216,7 +216,7 @@ def test_every_status_page_is_a_lesson_or_listed_as_having_no_register():
             assert name not in NO_REGISTER, f"[{name}] rule 'discovery': now has a claims register; remove it from NO_REGISTER in tests/lesson_guard_data.py"
         else:
             assert name in NO_REGISTER, (
-                f"[{name}] rule 'discovery': carries a status in _nav.yaml but has no '## Claims register'. "
+                f"[{name}] rule 'discovery': carries a status in docs/wiki/_nav/ but has no '## Claims register'. "
                 "A lesson that lost its register must get it back; a new page without one goes in NO_REGISTER in tests/lesson_guard_data.py"
             )
     assert not [n for n in NO_REGISTER if n not in nav_entries()], "NO_REGISTER names a page that no longer carries a status"

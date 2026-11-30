@@ -15,7 +15,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from wikitext import page_text
+from wikitext import nav_text, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -194,7 +194,7 @@ def test_the_exercise_link_guard_bites():
 
 
 def test_the_lesson_is_registered_in_contents_reading_order_nav_and_the_defend_track():
-    nav = (WIKI / "_nav.yaml").read_text(encoding="utf-8")
+    nav = nav_text(WIKI)
     line = next(row for row in nav.splitlines() if f"{{page: {NAME}," in row)
     assert 'status: "draft"' in line
     assert 'subgroup: "Detection and monitoring"' in line
