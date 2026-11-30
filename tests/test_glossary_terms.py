@@ -9,7 +9,7 @@ collects loosely (every table row after the header) and asserts strictly (no rep
 import re
 from pathlib import Path
 
-from wikitext import page_text
+from wikitext import glossary_pages, page_text
 
 WIKI = Path(__file__).resolve().parent.parent / "docs" / "wiki"
 HTML_TAG = re.compile(r"<[^>]*>")
@@ -47,7 +47,7 @@ def repeated(terms: list[str]) -> list[str]:
 
 
 def test_no_glossary_term_is_defined_twice():
-    terms = first_column_terms(page_text(WIKI / "Glossary.md"))
+    terms = [t for page in glossary_pages(WIKI) for t in first_column_terms(page_text(page))]
     assert len(terms) > 500, f"the guard collected too few rows: {len(terms)}"
     assert all(terms), "a row has an empty first cell"
     assert repeated(terms) == []

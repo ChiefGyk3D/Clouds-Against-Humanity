@@ -159,13 +159,14 @@ def test_a_page_has_the_block_exactly_when_its_author_text_is_over_the_threshold
         long_enough = author_lines(name) > gwn.TOC_MIN_LINES
         has = gwn.TOC_BEGIN in text
         if long_enough and not has:
-            # A long page with no ## or ### heading has nothing to list (the Glossary is one big table under its title).
+            # A long page with no ## or ### heading has nothing to list (a page that is one big table under its title).
             assert not [h for h in gwn.page_headings(gwn.strip_generated(text)) if h[0] in (2, 3)], name
             long_without_headings.append(name)
         else:
             assert has == long_enough, f"{name}: {author_lines(name)} author lines, block present={has}"
         (with_block if has else without).append(name)
-    assert long_without_headings == ["Glossary"]
+    # The Glossary used to be the one such page; since issue #562 it is split into letter pages under 300 lines each.
+    assert long_without_headings == []
     assert len(with_block) >= 60, f"the guard saw only {len(with_block)} pages with a block"
     assert len(without) >= 50
     for name in sorted(set(gwn.wiki_pages(ROOT)) - set(pages_with_nav())):

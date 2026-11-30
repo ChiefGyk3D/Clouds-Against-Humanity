@@ -14,7 +14,7 @@ import json
 import re
 from pathlib import Path
 
-from wikitext import nav_text
+from wikitext import glossary_text, nav_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -293,7 +293,7 @@ def test_glossary_rows_point_at_real_headings_and_no_term_is_defined_twice():
     anchors = set()
     rows = 0
     terms = []
-    for line in (WIKI / "Glossary.md").read_text(encoding="utf-8").splitlines():
+    for line in glossary_text(WIKI).splitlines():
         if line.startswith("| **"):
             terms.append(line.split("**")[1].strip().lower())
         if f"{NAME}.md" in line:
@@ -304,7 +304,7 @@ def test_glossary_rows_point_at_real_headings_and_no_term_is_defined_twice():
     # tests/test_glossary_terms.py bars every repeated term; this page must not add a second row for any term it defines.
     mine = [
         line.split("**")[1].strip().lower()
-        for line in (WIKI / "Glossary.md").read_text(encoding="utf-8").splitlines()
+        for line in glossary_text(WIKI).splitlines()
         if line.startswith("| **") and f"{NAME}.md" in line
     ]
     assert len(mine) == rows

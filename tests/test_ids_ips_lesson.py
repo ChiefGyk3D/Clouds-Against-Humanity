@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from wikitext import glossary_text
 
 WIKI = Path(__file__).resolve().parent.parent / "docs" / "wiki"
 PAGE = WIKI / "IDS-and-IPS-Snort-and-Suricata.md"
@@ -260,6 +261,6 @@ def test_sibling_lessons_are_linked_by_exact_name_but_not_from_the_next_line():
 def test_the_lesson_is_linked_from_the_navigation_and_the_glossary_has_the_new_terms():
     assert "IDS-and-IPS-Snort-and-Suricata.md" in (WIKI / "_Sidebar.md").read_text()
     assert "IDS-and-IPS-Snort-and-Suricata.md" in (WIKI / "Reading-Order.md").read_text()
-    glossary = (WIKI / "Glossary.md").read_text()
+    glossary = glossary_text(WIKI)
     for term in ("EVE JSON", "NFQUEUE", "Network tap", "Signature (IDS)", "Snort", "SPAN port", "Suricata"):
         assert f"| **{term}** |" in glossary, term

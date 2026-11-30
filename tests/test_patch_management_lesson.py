@@ -15,7 +15,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from wikitext import nav_text
+from wikitext import glossary_text, nav_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -204,6 +204,6 @@ def test_registered_everywhere():
     for page in ("Contents.md", "Reading-Order.md", "Droplet-Hardening.md"):
         assert name in (WIKI / page).read_text(), page
     assert "Patch-Management-and-Automatic-Security-Updates" in nav_text(WIKI)
-    glossary = (WIKI / "Glossary.md").read_text()
+    glossary = glossary_text(WIKI)
     for term in ("Allowed origins", "Needrestart", "Patch Gremlin", "Reboot-required flag", "Stale-host alert"):
         assert f"| **{term}** |" in glossary, term

@@ -10,7 +10,7 @@ for memory that no source gave, or a claim with no status would each teach or re
 import re
 from pathlib import Path
 
-from wikitext import nav_text, page_text
+from wikitext import glossary_text, nav_text, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -117,13 +117,13 @@ def test_the_lesson_is_registered_everywhere_with_three_to_six_related_pages():
         assert f"page: {n}," in nav, n
     for special in ("Contents.md", "_Sidebar.md", "Reading-Order.md"):
         assert f"{NAME}.md" in (WIKI / special).read_text(encoding="utf-8"), special
-    rows = [ln for ln in (WIKI / "Glossary.md").read_text(encoding="utf-8").splitlines() if f"{NAME}.md" in ln]
+    rows = [ln for ln in glossary_text(WIKI).splitlines() if f"{NAME}.md" in ln]
     assert len(rows) >= 5, "expected glossary rows for the new terms"
 
 
 def test_glossary_rows_point_at_real_headings_and_no_term_is_duplicated():
     heads = {re.sub(r"[^a-z0-9-]", "", re.sub(r"[^a-z0-9 -]", "", h.lower()).strip().replace(" ", "-")) for h in re.findall(r"^#+ (.+)$", text(), re.MULTILINE)}
-    gloss = (WIKI / "Glossary.md").read_text(encoding="utf-8").splitlines()
+    gloss = glossary_text(WIKI).splitlines()
     anchors = set()
     for line in gloss:
         anchors.update(re.findall(rf"{NAME}\.md#([a-z0-9-]+)", line))

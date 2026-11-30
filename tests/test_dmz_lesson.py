@@ -10,7 +10,7 @@ import shlex
 import subprocess
 from pathlib import Path
 
-from wikitext import nav_text
+from wikitext import glossary_text, nav_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -116,8 +116,9 @@ def test_the_page_uses_no_real_address():
 
 
 def test_the_page_is_registered_everywhere_pages_are():
-    for name in ("_Sidebar.md", "Contents.md", "Reading-Order.md", "Glossary.md"):
+    for name in ("_Sidebar.md", "Contents.md", "Reading-Order.md"):
         assert NAME[:-3] in (WIKI / name).read_text(encoding="utf-8") or NAME in (WIKI / name).read_text(encoding="utf-8"), name
+    assert NAME[:-3] in glossary_text(WIKI) or NAME in glossary_text(WIKI)
     assert NAME[:-3] in nav_text(WIKI)
 
 

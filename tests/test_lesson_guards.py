@@ -28,7 +28,7 @@ from pathlib import Path
 
 import pytest
 from lesson_guard_data import DEFAULTS, NO_REGISTER, PAGES
-from wikitext import gen_wiki_nav, nav_text, page_text
+from wikitext import GLOSSARY_FILES, gen_wiki_nav, glossary_text, nav_text, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -153,13 +153,13 @@ def dead_own_anchors(body: str) -> list[str]:
 
 def glossary_anchors(name: str) -> set[str]:
     found: set[str] = set()
-    for line in read(WIKI / "Glossary.md").splitlines():
+    for line in glossary_text(WIKI).splitlines():
         found.update(re.findall(rf"{re.escape(name)}\.md#([a-z0-9_-]+)", line))
     return found
 
 
 def glossary_rows(name: str) -> int:
-    return sum(1 for line in read(WIKI / "Glossary.md").splitlines() if f"{name}.md" in line)
+    return sum(1 for line in glossary_text(WIKI).splitlines() if f"{name}.md" in line)
 
 
 # The repository gate `identifier_check.py --root .` scans every tracked file with every pattern. This suite applies
@@ -465,7 +465,7 @@ def check_row(name: str, row: dict) -> None:
         assert all(w in picked[0][0] for w in want.get("first_has", ())), f"{rid}: register row {picked[0][0][:60]!r} lacks {want.get('first_has')}"
         assert all(w in picked[0][1] for w in want.get("second_has", ())), f"{rid}: register row source cell lacks {want.get('second_has')}"
     if "inbound_min" in row:
-        skip = {"Glossary.md", "_Sidebar.md", "Reading-Order.md", "Contents.md", f"{name}.md"}
+        skip = {*GLOSSARY_FILES, "_Sidebar.md", "Reading-Order.md", "Contents.md", f"{name}.md"}
         inbound = [p.name for p in WIKI.glob("*.md") if p.name not in skip and f"{name}.md" in p.read_text(encoding="utf-8")]
         assert len(inbound) >= row["inbound_min"], f"{rid}: only {len(inbound)} inbound lessons link here: {inbound}"
     for lesson in row.get("inbound_all", ()):

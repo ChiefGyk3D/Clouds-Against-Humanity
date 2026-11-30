@@ -17,7 +17,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 from onion_lab_fixtures import Clean, Leaky, serving
-from wikitext import nav_text, page_text
+from wikitext import glossary_text, nav_text, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -221,7 +221,7 @@ def test_glossary_rows_point_at_real_headings_and_no_term_is_defined_twice():
     anchors = set()
     terms = []
     mine = []
-    for line in (WIKI / "Glossary.md").read_text(encoding="utf-8").splitlines():
+    for line in glossary_text(WIKI).splitlines():
         if line.startswith("| **"):
             terms.append(line.split("**")[1].lower())
             if f"{NAME}.md" in line:

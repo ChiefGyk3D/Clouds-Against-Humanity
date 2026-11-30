@@ -16,7 +16,7 @@ import json
 import re
 from pathlib import Path
 
-from wikitext import nav_text, page_text
+from wikitext import glossary_text, nav_text, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -233,7 +233,7 @@ def test_glossary_rows_point_at_real_headings():
              for h in re.findall(r"^#+ (.+)$", text(), re.MULTILINE)}
     anchors = set()
     terms = []
-    glossary = (WIKI / "Glossary.md").read_text(encoding="utf-8").splitlines()
+    glossary = glossary_text(WIKI).splitlines()
     for line in glossary:
         if f"{NAME}.md" in line:
             terms.append(line.split("|")[1].strip().strip("*").lower())

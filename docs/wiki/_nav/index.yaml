@@ -4,7 +4,7 @@
 # <group id>.yaml per group, a plain list of that group's page entries, one line per entry.
 # Splitting it keeps a page added to one group from touching the file of another.
 #
-# Adding a page = one line in its group's file in this directory, plus its Glossary rows.
+# Adding a page = one line in its group's file in this directory, plus its Glossary rows (a row goes on the letter page Glossary-<letters>.md that holds its first letter; Glossary.md is only the index).
 # Then run `python -I scripts/gen_wiki_nav.py` to rewrite docs/wiki/Contents.md,
 # docs/wiki/_Sidebar.md and the page map on docs/wiki/Home.md (only the block between its
 # BEGIN GENERATED PAGE MAP and END GENERATED PAGE MAP lines; the rest of Home is hand-written).

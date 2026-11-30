@@ -14,7 +14,7 @@ import json
 import re
 from pathlib import Path
 
-from wikitext import nav_text
+from wikitext import glossary_text, nav_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -108,7 +108,7 @@ def test_guards_bite():
 def test_registered_everywhere():
     for page in ("_Sidebar.md", "Contents.md", "Reading-Order.md", "Build-and-Destroy-Stack-Per-Service.md"):
         assert NAME in (WIKI / page).read_text(), page
-    glossary = (WIKI / "Glossary.md").read_text()
+    glossary = glossary_text(WIKI)
     for term in ("Environment (deployment)", "Promotion", "Staging", "Trunk-based development"):
         assert f"| **{term}** |" in glossary, term
     assert re.search(r"page: Environments-and-Promotion-Dev-Staging-Production,", nav_text(WIKI))

@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from wikitext import nav_text, page_text
+from wikitext import GLOSSARY_FILES, glossary_text, nav_text, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -166,21 +166,21 @@ def test_the_lesson_is_registered_in_contents_and_reading_order_not_the_sidebar(
     assert "sidebar" not in entry, "new lessons are reached from Contents and Reading Order, not the sidebar"
     for special in ("Contents.md", "Reading-Order.md"):
         assert f"{NAME}.md" in (WIKI / special).read_text(encoding="utf-8"), special
-    rows = [line for line in (WIKI / "Glossary.md").read_text(encoding="utf-8").splitlines() if f"{NAME}.md" in line]
+    rows = [line for line in glossary_text(WIKI).splitlines() if f"{NAME}.md" in line]
     assert len(rows) >= 8, "expected glossary rows for the new terms"
 
 
 def test_glossary_rows_point_at_real_headings():
     heads = {re.sub(r"[^a-z0-9-]", "", h.lower().replace(" ", "-")) for h in re.findall(r"^#+ (.+)$", text(), re.MULTILINE)}
     anchors: set[str] = set()
-    for line in (WIKI / "Glossary.md").read_text(encoding="utf-8").splitlines():
+    for line in glossary_text(WIKI).splitlines():
         anchors.update(re.findall(rf"{NAME}\.md#([a-z0-9-]+)", line))
     assert anchors, "the guard collected nothing"
     assert anchors <= heads, sorted(anchors - heads)
 
 
 def test_related_lessons_link_the_new_one():
-    skip = {"Glossary.md", "_Sidebar.md", "Reading-Order.md", "Contents.md", PAGE.name}
+    skip = {*GLOSSARY_FILES, "_Sidebar.md", "Reading-Order.md", "Contents.md", PAGE.name}
     inbound = [p.name for p in WIKI.glob("*.md") if p.name not in skip and f"{NAME}.md" in p.read_text(encoding="utf-8")]
     assert len(inbound) >= 2, inbound
 
@@ -455,7 +455,7 @@ def test_the_register_lists_the_halow_sources_read_and_the_ones_not_read():
 
 
 def test_the_glossary_defines_halow_once_and_sub_ghz_once_and_points_at_real_headings():
-    glossary = (WIKI / "Glossary.md").read_text(encoding="utf-8")
+    glossary = glossary_text(WIKI)
     for term in ("Wi-Fi HaLow (IEEE 802.11ah)", "Sub-GHz band"):
         rows = [line for line in glossary.splitlines() if line.startswith(f"| **{term}**")]
         assert len(rows) == 1, (term, len(rows))

@@ -37,3 +37,19 @@ def nav_text(wiki: Path) -> str:
         if file.is_file():
             out += [f"    {line}" for line in file.read_text(encoding="utf-8").splitlines() if line.startswith("- ")]
     return "\n".join(out) + "\n" + sep + tail
+
+
+def glossary_pages(wiki: Path) -> list[Path]:
+    """The Glossary index, Glossary.md, then its letter pages, Glossary-<letters>.md, in name order (issue #562)."""
+    wiki = Path(wiki)
+    return [wiki / "Glossary.md", *sorted(wiki.glob("Glossary-*.md"))]
+
+
+def glossary_text(wiki: Path, *, strip: bool = False) -> str:
+    """The whole Glossary as one text: the index and every letter page joined, so a test sees every term row."""
+    read = page_text if strip else (lambda p: p.read_text(encoding="utf-8"))
+    return "\n".join(read(p) for p in glossary_pages(wiki))
+
+
+# File names of every glossary page, for tests that skip the glossary when they count the pages that link a lesson.
+GLOSSARY_FILES = frozenset(p.name for p in glossary_pages(Path(__file__).resolve().parent.parent / "docs" / "wiki"))

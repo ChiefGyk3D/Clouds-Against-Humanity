@@ -16,7 +16,7 @@ import sys
 import textwrap
 from pathlib import Path
 
-from wikitext import nav_text
+from wikitext import glossary_text, nav_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -313,7 +313,7 @@ def test_glossary_rows_point_at_real_headings_and_none_repeats_a_term():
     heads = headings(text())
     anchors = set()
     rows = 0
-    glossary = (WIKI / "Glossary.md").read_text(encoding="utf-8")
+    glossary = glossary_text(WIKI)
     for line in glossary.splitlines():
         if f"{NAME}.md" in line:
             rows += 1

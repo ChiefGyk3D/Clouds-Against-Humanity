@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 from test_wiki_page_nav import published
-from wikitext import nav_text, page_text
+from wikitext import glossary_text, nav_text, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -244,7 +244,7 @@ def test_the_lesson_is_registered_in_the_manifest_in_the_cryptocurrency_track_in
 
 def test_glossary_rows_point_at_real_headings_and_no_term_is_defined_twice():
     heads = headings(text())
-    glossary = (WIKI / "Glossary.md").read_text(encoding="utf-8").splitlines()
+    glossary = glossary_text(WIKI).splitlines()
     terms = [line.split("**")[1].strip().lower() for line in glossary if line.startswith("| **")]
     mine = [line for line in glossary if line.startswith("| **") and f"{NAME}.md" in line]
     assert len(mine) >= 5, "expected glossary rows for the new terms"

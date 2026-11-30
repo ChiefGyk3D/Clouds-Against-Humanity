@@ -49,7 +49,7 @@ If you only read one page, read [Why ZTNA and not a VPN](Why-ZTNA-Not-a-VPN.md):
 - **How this project runs: stage guides, design and process**: [Fork, private stacks, the pipeline](Fork-Private-Stacks-and-the-Pipeline.md)
 - **Compliance and privacy law**: [GRC in plain terms](GRC-Governance-Risk-and-Compliance-in-Plain-Terms-Laws-Frameworks-and-Attestations.md)
 
-All 176 pages of this wiki, grouped by theme with one line on what each is for, are on [Contents](Contents.md). Pages marked draft, est. steps or unbuilt say so in their own banner; Contents explains the markers.
+All 186 pages of this wiki, grouped by theme with one line on what each is for, are on [Contents](Contents.md). Pages marked draft, est. steps or unbuilt say so in their own banner; Contents explains the markers.
 
 <!-- END GENERATED PAGE MAP -->
 

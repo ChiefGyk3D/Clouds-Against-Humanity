@@ -1,6 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # Page entries of the reference group; the fields are explained in index.yaml.
-- {page: Glossary, title: "Glossary", audience: "everyone", desc: "Every term the wiki uses in plain language with a pointer to the page that explains it, for all readers.", sidebar: true}
+- {page: Glossary, title: "Glossary", audience: "everyone", desc: "Every term the wiki uses in plain language with a pointer to the page that explains it, for all readers.", sidebar: true, series: Glossary}
+- {page: Glossary-A-B, title: "Glossary: A-B", audience: "everyone", desc: "The glossary terms that start with A-B, each in plain language with a pointer to the page that explains it.", series: Glossary}
+- {page: Glossary-C, title: "Glossary: C", audience: "everyone", desc: "The glossary terms that start with C, each in plain language with a pointer to the page that explains it.", series: Glossary}
+- {page: Glossary-D-E, title: "Glossary: D-E", audience: "everyone", desc: "The glossary terms that start with D-E, each in plain language with a pointer to the page that explains it.", series: Glossary}
+- {page: Glossary-F-H, title: "Glossary: F-H", audience: "everyone", desc: "The glossary terms that start with F-H, each in plain language with a pointer to the page that explains it.", series: Glossary}
+- {page: Glossary-I-L, title: "Glossary: I-L", audience: "everyone", desc: "The glossary terms that start with I-L, each in plain language with a pointer to the page that explains it.", series: Glossary}
+- {page: Glossary-M-O, title: "Glossary: M-O", audience: "everyone", desc: "The glossary terms that start with M-O, each in plain language with a pointer to the page that explains it.", series: Glossary}
+- {page: Glossary-P-Q, title: "Glossary: P-Q", audience: "everyone", desc: "The glossary terms that start with P-Q, each in plain language with a pointer to the page that explains it.", series: Glossary}
+- {page: Glossary-R, title: "Glossary: R", audience: "everyone", desc: "The glossary terms that start with R, each in plain language with a pointer to the page that explains it.", series: Glossary}
+- {page: Glossary-S, title: "Glossary: S", audience: "everyone", desc: "The glossary terms that start with S, each in plain language with a pointer to the page that explains it.", series: Glossary}
+- {page: Glossary-T-Z, title: "Glossary: T-Z", audience: "everyone", desc: "The glossary terms that start with T-Z, each in plain language with a pointer to the page that explains it.", series: Glossary}
 - {page: Settings-Reference, title: "Settings reference", audience: "builder", desc: "Every tunable setting, where it lives and what values it accepts; generated from docs/settings.json.", sidebar: true}
 - {page: Terraform-Reference, title: "Terraform reference", audience: "engineer", desc: "Every variable, resource, data source, module call and output, file by file with the reason it exists, for engineers."}
 - {page: Troubleshooting-Index, title: "Troubleshooting index", audience: "everyone", desc: "A lookup table from a symptom or error message to the page that has the fix, for anyone stuck.", sidebar: true}

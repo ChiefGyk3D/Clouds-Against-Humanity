@@ -15,7 +15,7 @@ import struct
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from wikitext import nav_text
+from wikitext import glossary_text, nav_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -231,13 +231,13 @@ def test_glossary_rows_point_at_real_headings_and_none_repeats_a_term():
     heads = headings(text())
     anchors = set()
     rows = 0
-    for line in (WIKI / "Glossary.md").read_text(encoding="utf-8").splitlines():
+    for line in glossary_text(WIKI).splitlines():
         if f"{NAME}.md" in line:
             rows += 1
             anchors.update(re.findall(rf"{NAME}\.md#([a-z0-9-]+)", line))
     assert rows >= 14, "expected glossary rows for the new terms"
     assert anchors and anchors <= heads, sorted(anchors - heads)
-    glossary = (WIKI / "Glossary.md").read_text(encoding="utf-8")
+    glossary = glossary_text(WIKI)
     terms = [m.group(1).lower() for m in re.finditer(r"^\| \*\*([^*]+)\*\* \|", glossary, re.MULTILINE)]
     assert len(terms) > 100, "the guard collected too few glossary terms"
     mine = [m.group(1).lower() for m in re.finditer(rf"^\| \*\*([^*]+)\*\* \|[^\n]*{NAME}\.md", glossary, re.MULTILINE)]

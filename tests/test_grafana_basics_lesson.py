@@ -12,6 +12,8 @@ import ipaddress
 import re
 from pathlib import Path
 
+from wikitext import glossary_text
+
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
 PAGE = WIKI / "Grafana-Basics-From-a-Blank-Page.md"
@@ -92,6 +94,6 @@ def test_registered_everywhere():
     assert "Grafana-Basics-From-a-Blank-Page.md" in (WIKI / "Contents.md").read_text()
     assert "Grafana-Basics-From-a-Blank-Page.md" in (WIKI / "Reading-Order.md").read_text()
     assert "Grafana-Basics-From-a-Blank-Page.md" in (WIKI / "Grafana-Dashboards.md").read_text()
-    glossary = (WIKI / "Glossary.md").read_text()
+    glossary = glossary_text(WIKI)
     for term in ("Contact point", "Pending period", "Provisioning (Grafana)", "Read-only database user", "Save & test"):
         assert f"| **{term}** |" in glossary, term

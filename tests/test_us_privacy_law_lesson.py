@@ -16,7 +16,7 @@ import struct
 from datetime import date
 from pathlib import Path
 
-from wikitext import nav_text, page_text
+from wikitext import glossary_text, nav_text, page_text
 
 ROOT =Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -133,7 +133,7 @@ def in_force(rows: list[list[str]], on: date) -> list[str]:
 
 def glossary_terms() -> list[str]:
     terms = []
-    for line in (WIKI / "Glossary.md").read_text(encoding="utf-8").splitlines():
+    for line in glossary_text(WIKI).splitlines():
         m = re.match(r"\| \*\*(.+?)\*\*", line)
         if m:
             terms.append(re.sub(r"\s*\(basics\)\s*", "", m.group(1)).strip().lower())
@@ -208,14 +208,14 @@ def test_glossary_rows_point_at_real_headings_and_no_term_is_defined_twice():
     heads = headings(text())
     anchors = set()
     rows = 0
-    for line in (WIKI / "Glossary.md").read_text(encoding="utf-8").splitlines():
+    for line in glossary_text(WIKI).splitlines():
         if f"{NAME}.md" in line:
             rows += 1
             anchors.update(re.findall(rf"{NAME}\.md#([a-z0-9-]+)", line))
     assert rows >= 10, "expected glossary rows for the new terms"
     assert anchors and anchors <= heads, sorted(anchors - heads)
     mine = []
-    for line in (WIKI / "Glossary.md").read_text(encoding="utf-8").splitlines():
+    for line in glossary_text(WIKI).splitlines():
         m = re.match(r"\| \*\*(.+?)\*\*", line)
         if m and f"{NAME}.md" in line:
             mine.append(m.group(1).strip().lower())

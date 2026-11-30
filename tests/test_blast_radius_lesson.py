@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 import pytest
-from wikitext import page_text
+from wikitext import GLOSSARY_FILES, glossary_text, page_text
 
 WIKI = Path(__file__).resolve().parent.parent / "docs" / "wiki"
 PAGE = WIKI / "Plan-for-Failure-Blast-Radius-and-Assuming-Breach.md"
@@ -120,7 +120,7 @@ def test_every_linked_wiki_page_exists():
 
 
 def test_glossary_has_exactly_one_blast_radius_row_and_it_links_the_lesson():
-    rows = [l for l in (WIKI / "Glossary.md").read_text().splitlines() if l.startswith("| **Blast radius**")]
+    rows = [l for l in glossary_text(WIKI).splitlines() if l.startswith("| **Blast radius**")]
     assert len(rows) == 1
     assert PAGE.name in rows[0]
     # both earlier references are kept
@@ -129,14 +129,14 @@ def test_glossary_has_exactly_one_blast_radius_row_and_it_links_the_lesson():
 
 
 def test_glossary_defines_assume_breach_and_defense_in_depth():
-    g = (WIKI / "Glossary.md").read_text()
+    g = glossary_text(WIKI)
     assert "| **Assume breach** |" in g and "| **Defense in depth** |" in g
 
 
 def test_at_least_four_existing_pages_link_the_lesson_at_first_use():
     # Issue #417: the generated navigation blocks link neighbors and are not the author's first-use links, so
     # each page is read without them.
-    users = [p.name for p in WIKI.glob("*.md") if p != PAGE and p.name not in {"Glossary.md", "_Sidebar.md", "Reading-Order.md", "Home.md"} and PAGE.name in page_text(p)]
+    users = [p.name for p in WIKI.glob("*.md") if p != PAGE and p.name not in {*GLOSSARY_FILES, "_Sidebar.md", "Reading-Order.md", "Home.md"} and PAGE.name in page_text(p)]
     # Home.md is excluded like the other navigation pages: since issue #378 its generated map links every page.
     # 9, not 8: issue #230 added the required links from Droplet hardening and the threats lesson.
     assert 4 <= len(users) <= 9, users
