@@ -553,7 +553,7 @@ def test_the_committed_manifest_marks_key_pages():
 
 # -- the Home page map (issue #378) -----------------------------------------------------------
 
-HOME_SIZE_BUDGET = 20_000  # bytes; our own cap. Home was 61 KB when it repeated every page; it now points at Contents instead
+HOME_SIZE_BUDGET = 18_000  # bytes; our own cap, about 400 above the real 17.6 KB so growth is caught. Home was 61 KB when it repeated every page; it now points at Contents instead
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$", re.MULTILINE)
 
 
