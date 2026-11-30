@@ -54,8 +54,8 @@ def test_relative_page_links_lose_their_md_suffix(tree):
 
 
 def test_home_links_become_wiki_page_names(tree):
-    assert "](Twingate.md)" in (WIKI / "Home.md").read_text()
-    assert "](Twingate)" in (tree / "Home.md").read_text()
+    assert "](Glossary.md)" in (WIKI / "Home.md").read_text()
+    assert "](Glossary)" in (tree / "Home.md").read_text()
 
 
 def test_a_link_with_an_anchor_keeps_the_anchor(tmp_path):

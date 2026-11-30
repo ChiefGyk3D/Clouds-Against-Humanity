@@ -218,10 +218,10 @@ def test_the_sibling_guard_bites():
     assert sibling_problems(leaked, []) == ["page two is not in the wiki yet and its file name appears"]
 
 
-def test_the_lesson_is_registered_in_contents_reading_order_home_sidebar_and_nav():
+def test_the_lesson_is_registered_in_contents_reading_order_sidebar_and_nav():
     nav = nav_text(WIKI)
     assert f"page: {NAME}," in nav
-    for special in ("Contents.md", "Reading-Order.md", "Home.md", "_Sidebar.md"):
+    for special in ("Contents.md", "Reading-Order.md", "_Sidebar.md"):
         assert f"{NAME}.md" in (WIKI / special).read_text(encoding="utf-8"), special
     line = next(row for row in nav.splitlines() if f"page: {NAME}," in row)
     assert 'status: "draft"' in line, "the banner says unverified draft"

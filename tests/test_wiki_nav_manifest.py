@@ -553,7 +553,7 @@ def test_the_committed_manifest_marks_key_pages():
 
 # -- the Home page map (issue #378) -----------------------------------------------------------
 
-HOME_SIZE_BUDGET = 100_000  # bytes; our own cap (the wiki docs state no size limit for a page), well under any render limit
+HOME_SIZE_BUDGET = 20_000  # bytes; our own cap. Home was 61 KB when it repeated every page; it now points at Contents instead
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$", re.MULTILINE)
 
 
@@ -566,23 +566,62 @@ def map_region(text: str) -> str:
     return text.split(gwn.HOME_BEGIN, 1)[1].split(gwn.HOME_END, 1)[0]
 
 
-def pages_missing_from_home_map(text: str, m: dict) -> list[str]:
-    """Manifest pages that the generated map region of a Home text does not link."""
-    linked = set(PAGE_LINK.findall(map_region(text)))
+def contents_text() -> str:
+    return (WIKI / "Contents.md").read_text(encoding="utf-8")
+
+
+def pages_missing_from_contents(text: str, m: dict) -> list[str]:
+    """Manifest pages that a Contents text does not link in a table row. Contents carries the guarantee
+    that every page is reachable from one place; Home no longer lists them all."""
+    linked = {mt.group(1) for line in text.splitlines() if line.startswith("|") for mt in PAGE_LINK.finditer(line)}
     return sorted(set(gwn.all_page_names(m)) - linked)
 
 
-def test_home_lists_every_manifest_page_in_its_map():
-    region = map_region(home_text())
-    assert PAGE_LINK.findall(region), "the guard collected no links from the Home map"
-    assert pages_missing_from_home_map(home_text(), manifest()) == []
+def test_contents_lists_every_manifest_page():
+    assert PAGE_LINK.findall(contents_text()), "the guard collected no links from Contents"
+    assert pages_missing_from_contents(contents_text(), manifest()) == []
 
 
-def test_the_home_map_check_bites_when_a_page_is_missing():
+def test_the_contents_check_bites_when_a_page_is_missing():
     m = manifest()
     victim = gwn.entries(m, "foundations")[0]["page"]
-    cut = "\n".join(line for line in home_text().splitlines() if not (f"]({victim}.md)" in line and line.startswith(("- ", "1. ", "2. "))))
-    assert pages_missing_from_home_map(cut, m) == [victim]
+    cut_text = "\n".join(line for line in contents_text().splitlines() if not (line.startswith("|") and f"]({victim}.md)" in line))
+    assert pages_missing_from_contents(cut_text, m) == [victim]
+
+
+def test_a_page_missing_from_the_manifest_still_fails_the_check(tmp_path):
+    wiki = tmp_path / "docs" / "wiki"
+    wiki.mkdir(parents=True)
+    import yaml
+    m = minimal()
+    m["pages"]["start"].append({"page": "Contents", "title": "Contents", "audience": "everyone", "desc": "Index."})
+    (wiki / "_nav.yaml").write_text(yaml.safe_dump(m))
+    for name in ("One", "Apple", "Berry", "Contents", "Extra"):
+        (wiki / f"{name}.md").write_text(f"# {name}\n")
+    (wiki / "Home.md").write_text(f"# Home\n\n{gwn.HOME_BEGIN}\n{gwn.HOME_END}\n")
+    assert gwn.main(["--root", str(tmp_path)]) == 1  # Extra is on disk but not in the manifest: refused
+
+
+def test_home_map_does_not_repeat_the_page_lists():
+    m = manifest()
+    region = map_region(home_text())
+    linked = set(PAGE_LINK.findall(region))
+    wanted = {r["page"] for r in m["readers"]} | {r["page"] for r in m["goals"]} | {"Contents"}
+    assert linked == wanted, sorted(linked ^ wanted)
+    assert len(linked) < len(gwn.all_page_names(m)) / 5, "Home lists far fewer pages than the wiki has"
+    titles = {g["title"] for g in gwn.groups_of(m)}
+    assert not [mt.group(2) for mt in HEADING.finditer(region) if mt.group(2) in titles], "a per-group page list is back in Home"
+    assert "Every page, by theme" not in home_text()
+    assert region.rstrip().splitlines()[-1].startswith("All ") and "(Contents.md)" in region.rstrip().splitlines()[-1]
+
+
+def test_the_home_map_check_bites_if_a_group_list_comes_back():
+    m = manifest()
+    group = gwn.groups_of(m)[2]
+    entry = gwn.entries(m, group["id"])[0]
+    sneaked = home_text().replace(gwn.HOME_END, f"### {group['title']}\n\n- [{entry['title']}]({entry['page']}.md): {entry['desc']}\n\n{gwn.HOME_END}")
+    assert gwn.apply_home_map(sneaked, gwn.render_home_map(m)) != sneaked  # check mode would flag it
+    assert [mt.group(2) for mt in HEADING.finditer(map_region(sneaked)) if mt.group(2) == group["title"]]
 
 
 def test_home_matches_what_the_generator_renders_between_the_markers():
@@ -591,31 +630,27 @@ def test_home_matches_what_the_generator_renders_between_the_markers():
     assert gwn.apply_home_map(text, gwn.render_home_map(m)) == text
 
 
-def test_home_map_groups_are_the_contents_groups_in_the_same_order():
+def test_contents_groups_are_the_manifest_groups_in_the_same_order():
     m = manifest()
-    contents = [line[3:] for line in (WIKI / "Contents.md").read_text().splitlines() if line.startswith("## ") and line != "## Groups"]
-    in_home = [mt.group(2) for mt in HEADING.finditer(map_region(home_text())) if mt.group(1) == "###" and mt.group(2) in contents]
-    assert in_home == contents == [g["title"] for g in gwn.groups_of(m)]
+    contents = [line[3:] for line in contents_text().splitlines() if line.startswith("## ") and line != "## Groups"]
+    assert contents == [g["title"] for g in gwn.groups_of(m)]
 
 
-def test_home_map_gives_every_page_its_manifest_description_and_status():
-    region = map_region(home_text())
+def test_contents_gives_every_page_its_manifest_description_and_status():
+    lines = contents_text().splitlines()
     for pages in manifest()["pages"].values():
         for e in pages:
-            row = re.compile(rf"^(- |\d+\. )\[[^\]]*\]\({e['page']}\.md\)")
-            line = next((ln for ln in region.splitlines() if row.match(ln)), None)
+            row = re.compile(rf"^\| (\d+ \| )?\[[^\]]*\]\({e['page']}\.md\) \|")
+            line = next((ln for ln in lines if row.match(ln)), None)
             assert line is not None, e["page"]
-            assert line.endswith(f": {e['desc']}"), e["page"]
-            if "status" in e:
-                assert f"]({e['page']}.md) ({e['status']}): " in line, e["page"]
-            else:
-                assert f"]({e['page']}.md): " in line, e["page"]
+            assert f" | {e['desc']} | " in line, e["page"]
+            assert line.endswith(f" | {e.get('status', '')} |"), e["page"]
 
 
-def test_home_map_includes_the_outside_links_contents_has():
-    region = map_region(home_text())
+def test_contents_includes_the_outside_links():
+    text = contents_text()
     urls = [e["url"] for links in manifest()["links"].values() for e in links]
-    assert urls and all(f"]({u})" in region for u in urls)
+    assert urls and all(f"]({u})" in text for u in urls)
 
 
 def test_home_names_a_start_here_page_for_every_kind_of_reader():
@@ -669,13 +704,14 @@ def test_missing_misordered_or_repeated_markers_are_refused(text):
         gwn.apply_home_map(text, "x")
 
 
-def test_a_new_manifest_page_lands_in_the_home_map():
+def test_a_new_manifest_page_lands_in_contents_and_not_in_the_home_map():
     m = minimal()
     m["pages"]["ref"].append({"page": "Zed", "title": "Zed", "audience": "everyone", "desc": "The last page."})
-    block = gwn.render_home_map(m)
-    assert "- [Zed](Zed.md): The last page." in block
-    assert "1. [One](One.md): The first page." in block
-    assert "- [Berry](Berry.md) (draft): Another page." in block
+    contents = gwn.render_contents(m)
+    assert "| [Zed](Zed.md) | The last page. | everyone |  |" in contents
+    assert "| 1 | [One](One.md) | The first page. | newcomer |  |" in contents
+    assert "| [Berry](Berry.md) | Another page. | builder | draft |" in contents
+    assert "Zed" not in gwn.render_home_map(m)
 
 
 def test_a_stale_or_unmarked_home_is_refused_by_check(tmp_path):
@@ -684,6 +720,7 @@ def test_a_stale_or_unmarked_home_is_refused_by_check(tmp_path):
     import yaml
     m = minimal()
     m["pages"]["start"].append({"page": "Contents", "title": "Contents", "audience": "everyone", "desc": "Index."})
+    m["goals"] = [{"who": "Anyone", "page": "Berry"}]  # Home links the goal pages, so the stale edit below has a link to change
     (wiki / "_nav.yaml").write_text(yaml.safe_dump(m))
     for name in ("One", "Apple", "Berry", "Contents"):
         (wiki / f"{name}.md").write_text(f"# {name}\n")
@@ -1064,9 +1101,9 @@ def test_each_track_is_numbered_in_contents_and_home_and_folded_in_the_sidebar()
     titles = {gid: t for gid, (t, _) in TRACKS.items()}
     for gid, title in titles.items():
         first = gwn.entries(m, gid)[0]
-        assert f"## {title}\n" in contents and f"### {title}\n" in home
+        assert f"## {title}\n\n{gwn.quality_line(m, gid)}\n" in contents and f"### {title}\n" not in home
         assert f"| 1 | [{first['title']}]({first['page']}.md)" in contents
-        assert f"1. [{first['title']}]({first['page']}.md)" in home
+        assert f"[{first['title']}]({first['page']}.md) ({gwn.quality_line(m, gid)})" in home
         block = sidebar.split(f"<summary><b>{title}</b>", 1)[1].split("(Contents.md#", 1)[0]
         assert "<details><summary>" in block, f"{gid}: the sidebar block is not folded into subgroups"
         assert not re.search(r"^\d+\. ", block, flags=re.MULTILINE), f"{gid}: sidebar rows should not be numbered"
@@ -1275,3 +1312,53 @@ def test_series_contiguity_is_checked_in_display_order_of_a_sorted_group():
     # A curated group keeps the file order: the same rows are split there.
     joined["groups"][2]["order"] = "curated"
     assert contiguity_problems(joined)
+
+
+# -- the per-group quality line (issue #561) ---------------------------------------------------
+
+
+def counted(entries_: list[dict]) -> str:
+    """The expected quality line, counted independently of the generator."""
+    n = len(entries_)
+    by = {s: sum(1 for e in entries_ if e.get("status") == s) for s in ("draft", "est. steps", "unbuilt")}
+    by = {"verified": sum(1 for e in entries_ if "status" not in e), **by}
+    return f"{n} {'page' if n == 1 else 'pages'}: " + ", ".join(f"{c} {k}" for k, c in by.items() if c)
+
+
+def test_the_quality_line_counts_every_status():
+    m = minimal()
+    m["groups"].append({"id": "trk", "title": "Track X", "order": "curated", "numbered": True, "track": True})
+    statuses = [None, None, "draft", "est. steps", "unbuilt"]
+    m["pages"]["trk"] = [
+        {"page": f"T{i}", "title": f"T{i}", "audience": "learner", "desc": "A track page.", **({"status": s} if s else {})}
+        for i, s in enumerate(statuses)
+    ]
+    assert gwn.quality_line(m, "trk") == "5 pages: 2 verified, 1 draft, 1 est. steps, 1 unbuilt"
+    assert gwn.quality_line(m, "core") == "1 page: 1 verified"  # singular, and statuses with no pages are left out
+    assert gwn.quality_line(m, "ref") == "2 pages: 1 verified, 1 draft"
+    m["pages"]["trk"][0]["status"] = "draft"
+    assert gwn.quality_line(m, "trk") == "5 pages: 1 verified, 2 draft, 1 est. steps, 1 unbuilt"  # computed from the manifest, not stored
+    pages = MINIMAL_PAGES | {f"T{i}" for i in range(5)}
+    assert gwn.validate(m, pages) == []
+    assert "## Track X\n\n5 pages: 1 verified, 2 draft, 1 est. steps, 1 unbuilt\n" in gwn.render_contents(m)
+
+
+def test_contents_and_home_carry_the_counts_of_the_committed_manifest():
+    m = manifest()
+    contents, home = contents_text(), home_text()
+    for g in gwn.groups_of(m):
+        line = counted(gwn.entries(m, g["id"]))
+        assert line == gwn.quality_line(m, g["id"]), g["id"]
+        assert f"## {g['title']}\n\n{line}\n" in contents, g["id"]
+    for gid in TRACKS:
+        first = gwn.entries(m, gid)[0]
+        assert f"[{first['title']}]({first['page']}.md) ({counted(gwn.entries(m, gid))})" in home, gid
+
+
+def test_the_quality_counts_are_not_hand_typed_in_the_generated_text():
+    m = manifest()
+    contents = contents_text()
+    victim = gwn.groups_of(m)[2]
+    entry = gwn.entries(m, victim["id"])[-1]
+    entry["status"] = "unbuilt"  # a manifest edit changes the line, so the committed Contents no longer matches
+    assert gwn.render_contents(m) != contents

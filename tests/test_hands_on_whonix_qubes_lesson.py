@@ -282,7 +282,7 @@ def test_the_lesson_is_registered_right_after_the_opsec_page_with_a_related_list
     assert 3 <= len(names) <= 6 and NAME not in names and len(set(names)) == len(names)
     for n in (BROWSING, OPSEC, MONERO):
         assert n in names, n
-    for special in ("Contents.md", "Reading-Order.md", "Home.md", "_Sidebar.md"):
+    for special in ("Contents.md", "Reading-Order.md", "_Sidebar.md"):
         assert f"{NAME}.md" in (WIKI / special).read_text(encoding="utf-8"), special
 
 

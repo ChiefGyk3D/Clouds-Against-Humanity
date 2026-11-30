@@ -296,11 +296,11 @@ def test_the_blast_radius_lesson_is_named_in_plain_text_so_its_link_cap_holds():
     assert "Plan-for-Failure-Blast-Radius" not in body
 
 
-def test_the_lesson_is_registered_in_nav_contents_reading_order_home_and_sidebar():
+def test_the_lesson_is_registered_in_nav_contents_reading_order_and_sidebar():
     nav = nav_text(WIKI)
     line = next(row for row in nav.splitlines() if f"page: {NAME}," in row)
     assert 'status: "draft"' in line and 'subgroup: "Continuity, backups and recovery"' in line
-    for special in ("Contents.md", "Reading-Order.md", "Home.md", "_Sidebar.md"):
+    for special in ("Contents.md", "Reading-Order.md", "_Sidebar.md"):
         assert f"{NAME}.md" in (WIKI / special).read_text(encoding="utf-8"), special
 
 

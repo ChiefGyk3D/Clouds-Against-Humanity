@@ -438,7 +438,7 @@ def test_a_manifest_edit_changes_the_published_pages_and_no_page_file(tmp_path):
     after = publish(tmp_path, tmp_path / "out2")
     assert "Tee second" in after["T3"] and "Tee second" in after["T1"]
     changed = sorted(p.name for p in wiki.iterdir() if p.is_file() and p.read_bytes() != files.get(p.name))
-    assert changed == ["Contents.md", "Home.md", "_Sidebar.md"], changed  # the registries only, never a lesson page
+    assert changed == ["Contents.md", "_Sidebar.md"], changed  # the registries only, never a lesson page
     assert gwn.strip_page_nav(after["T3"]) == texts["T3"]
 
 

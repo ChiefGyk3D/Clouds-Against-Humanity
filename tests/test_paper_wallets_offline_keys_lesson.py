@@ -238,7 +238,7 @@ def test_the_lesson_is_registered_in_the_manifest_in_the_cryptocurrency_track_in
     assert 3 <= len(pages) <= 6 and len(set(pages)) == len(pages), pages
     assert [p for p in pages if not (WIKI / f"{p}.md").exists()] == []
     assert WALLETS in pages and RUNNING in pages
-    for special in ("Contents.md", "Reading-Order.md", "Home.md", "_Sidebar.md"):
+    for special in ("Contents.md", "Reading-Order.md", "_Sidebar.md"):
         assert f"{NAME}.md" in (WIKI / special).read_text(encoding="utf-8"), special
 
 

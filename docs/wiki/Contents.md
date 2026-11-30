@@ -31,6 +31,8 @@ A page with no marker has no such banner. It may still say what was and was not 
 
 ## Start here
 
+5 pages: 5 verified
+
 | Page | What it is for and who it is for | Audience | Status |
 | --- | --- | --- | --- |
 | [Home](Home.md) | The front door: what the project is, which path fits you, and a short diagram of how it fits together. | everyone |  |
@@ -40,6 +42,8 @@ A page with no marker has no such banner. It may still say what was and was not 
 | [Give feedback](Give-Feedback-and-Open-an-Issue.md) | How to report a mistake, an outdated claim or a command that failed, for any reader who spots one. | everyone |  |
 
 ## Core path: read in this order
+
+21 pages: 21 verified
 
 | Step | Page | What it is for and who it is for | Audience | Status |
 | --- | --- | --- | --- | --- |
@@ -66,6 +70,8 @@ A page with no marker has no such banner. It may still say what was and was not 
 | 21 | [Roadmap](Roadmap.md) | The stages from 0 onward, what is built and applied, what is built but unapplied and what is deliberately not planned. | everyone |  |
 
 ## Track 1: Foundations
+
+39 pages: 24 verified, 13 draft, 1 est. steps, 1 unbuilt
 
 | Step | Page | What it is for and who it is for | Audience | Status |
 | --- | --- | --- | --- | --- |
@@ -111,6 +117,8 @@ A page with no marker has no such banner. It may still say what was and was not 
 
 ## Security tools and threat modeling
 
+8 pages: 6 verified, 2 draft
+
 | Page | What it is for and who it is for | Audience | Status |
 | --- | --- | --- | --- |
 | [Threats in plain words](Threats-in-Plain-Words.md) | Vulnerabilities, exploits, phishing, malware and compliance told apart with real dated cases, for readers who meet these words as noise. | learner |  |
@@ -123,6 +131,8 @@ A page with no marker has no such banner. It may still say what was and was not 
 | [Disk forensics with Autopsy and The Sleuth Kit](Disk-Forensics-with-Autopsy-and-The-Sleuth-Kit.md) | What The Sleuth Kit and Autopsy are, disk images and hashing first, file systems, deleted files and carving, hash sets, keyword search, timeline, reports, limits, and a free exercise on an image you build. | learner | draft |
 
 ## Track 2: Defend and detect
+
+38 pages: 15 verified, 14 draft, 7 est. steps, 2 unbuilt
 
 | Step | Page | What it is for and who it is for | Audience | Status |
 | --- | --- | --- | --- | --- |
@@ -167,6 +177,8 @@ A page with no marker has no such banner. It may still say what was and was not 
 
 ## Track 3: Privacy, anonymity and cryptocurrency
 
+20 pages: 20 draft
+
 | Step | Page | What it is for and who it is for | Audience | Status |
 | --- | --- | --- | --- | --- |
 | 1 | [Cryptography fundamentals](Cryptography-Fundamentals-Symmetric-Asymmetric-Hashing-Certificates-and-Keys.md) | Symmetric and asymmetric keys together, MACs, signatures, PKI, at rest versus in transit, key custody, NIST defaults and post-quantum planning, with a free drill. | learner | draft |
@@ -192,6 +204,8 @@ A page with no marker has no such banner. It may still say what was and was not 
 
 ## Track 4: GRC and law
 
+9 pages: 2 verified, 7 draft
+
 | Step | Page | What it is for and who it is for | Audience | Status |
 | --- | --- | --- | --- | --- |
 | 1 | [The CIA triad](The-CIA-Triad-Confidentiality-Integrity-Availability.md) | Confidentiality, integrity and availability in plain words, how real failures map to each, and this project's controls checked against all three. | learner | draft |
@@ -205,6 +219,8 @@ A page with no marker has no such banner. It may still say what was and was not 
 | 9 | [RAID: continuity, not a backup](RAID-Levels-Parity-Rebuilds-and-Why-RAID-Is-Continuity-Not-a-Backup.md) | RAID as a business continuity control and not a backup: levels, parity, the write penalty, rebuilds, the write hole and a computed six-drive exercise, with a free parity drill. | learner | draft |
 
 ## Track 5: Other clouds and enterprise practice
+
+16 pages: 6 verified, 10 draft
 
 | Step | Page | What it is for and who it is for | Audience | Status |
 | --- | --- | --- | --- | --- |
@@ -227,6 +243,8 @@ A page with no marker has no such banner. It may still say what was and was not 
 
 ## How this project runs
 
+16 pages: 14 verified, 2 draft
+
 | Page | What it is for and who it is for | Audience | Status |
 | --- | --- | --- | --- |
 | [Fork, private stacks, the pipeline](Fork-Private-Stacks-and-the-Pipeline.md) | Make your own private copy, learn which settings are demo values and where the pipeline starts; the starting point for building your own copy. | builder |  |
@@ -247,6 +265,8 @@ A page with no marker has no such banner. It may still say what was and was not 
 | [Screenshots policy](Screenshots-Policy.md) | What may be pictured in the wiki and how to review a picture before it leaks something, for contributors. | builder |  |
 
 ## Reference
+
+4 pages: 4 verified
 
 | Page | What it is for and who it is for | Audience | Status |
 | --- | --- | --- | --- |

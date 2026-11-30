@@ -583,39 +583,54 @@ def render_sidebar(manifest: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def quality_line(manifest: dict, group_id: str) -> str:
+    """Counts of a group's own pages by manifest status, computed here and never typed by hand:
+    "30 pages: 24 verified, 4 draft, 1 est. steps, 1 unbuilt". A page with no status is verified;
+    a status with no pages is left out. Outside links are not pages of the wiki and are not counted."""
+    pages = entries(manifest, group_id)
+    counts = {"verified": sum(1 for e in pages if not e.get("status"))}
+    counts.update({s: sum(1 for e in pages if e.get("status") == s) for s in STATUSES})
+    parts = ", ".join(f"{n} {label}" for label, n in counts.items() if n)
+    noun = "page" if len(pages) == 1 else "pages"
+    return f"{len(pages)} {noun}: {parts}" if parts else f"{len(pages)} {noun}"
+
+
+def _track_firsts(manifest: dict) -> dict[str, str]:
+    """First page of each topic track -> the track's group id (the Home goal line that opens a track)."""
+    return {entries(manifest, g["id"])[0]["page"]: g["id"] for g in groups_of(manifest) if g.get("track") and entries(manifest, g["id"])}
+
+
 def render_home_map(manifest: dict) -> str:
-    """The generated block of Home.md, markers included: a Start-here line per kind of reader, then
-    every page grouped like Contents with its one-line description (and status marker)."""
+    """The generated block of Home.md, markers included: a Start-here line per kind of reader and per
+    topic track or goal (a track line carries the track's quality counts), then a link to Contents for
+    the full page list, which Home does not repeat."""
     groups = groups_of(manifest)
     total = sum(len(entries(manifest, g["id"])) for g in groups)
     titles = {e["page"]: e["title"] for g in groups for e in entries(manifest, g["id"])}
-    out = [
-        HOME_BEGIN,
-        "",
-        "## Every page, by theme",
-        "",
-        (
-            f"All {total} pages of this wiki, grouped the way [Contents](Contents.md) groups them, with one line on what "
-            "each is for. Pages marked draft, est. steps or unbuilt say so in their own banner; "
-            "[Contents](Contents.md) explains the markers."
-        ),
-    ]
+    out = [HOME_BEGIN, "", "## More ways in"]
     readers = manifest.get("readers") or []
     if readers:
         out += ["", "### Start here, by kind of reader", ""]
         out += [f"- **{r['who']}**: [{titles[r['page']]}]({r['page']}.md)" for r in readers]
     goals = manifest.get("goals") or []
     if goals:
+        firsts = _track_firsts(manifest)
         out += ["", "### Start here, by topic track and by goal", ""]
-        out += [f"- **{r['who']}**: [{titles[r['page']]}]({r['page']}.md)" for r in goals]
-    for g in groups:
-        pages, extra = entries(manifest, g["id"]), link_entries(manifest, g["id"])
-        out += ["", f"### {g['title']}", ""]
-        for number, e in enumerate(pages, start=1):
-            bullet = f"{number}." if g.get("numbered") else "-"
-            out.append(f"{bullet} [{e['title']}]({e['page']}.md){_suffix(e)}: {e['desc']}")
-        out += [f"- [{e['title']}]({e['url']}): {e['desc']}" for e in extra]
-    out += ["", HOME_END]
+        for r in goals:
+            line = f"- **{r['who']}**: [{titles[r['page']]}]({r['page']}.md)"
+            if r["page"] in firsts and r["who"].startswith("Track "):
+                line += f" ({quality_line(manifest, firsts[r['page']])})"
+            out.append(line)
+    out += [
+        "",
+        (
+            f"All {total} pages of this wiki, grouped by theme with one line on what each is for, are on "
+            "[Contents](Contents.md). Pages marked draft, est. steps or unbuilt say so in their own banner; "
+            "Contents explains the markers."
+        ),
+        "",
+        HOME_END,
+    ]
     return "\n".join(out)
 
 
@@ -670,7 +685,7 @@ def render_contents(manifest: dict) -> str:
         pages = entries(manifest, g["id"])
         extra = link_entries(manifest, g["id"])
         numbered = bool(g.get("numbered"))
-        out += ["", f"## {g['title']}", ""]
+        out += ["", f"## {g['title']}", "", quality_line(manifest, g["id"]), ""]
         head = (["Step"] if numbered else []) + ["Page", "What it is for and who it is for", "Audience", "Status"]
         out.append(_row(head))
         out.append(_row(["---"] * len(head)))
