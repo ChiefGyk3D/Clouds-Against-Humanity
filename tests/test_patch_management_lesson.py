@@ -14,9 +14,8 @@ import re
 import subprocess
 from pathlib import Path
 
-from wikitext import nav_text
-
 import pytest
+from wikitext import nav_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
