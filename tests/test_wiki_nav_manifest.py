@@ -321,10 +321,26 @@ def test_each_added_page_adds_exactly_one_sidebar_line_and_is_listed():
         assert f"](Extra{i}.md)" in sidebar
 
 
+def series_followers(m: dict, gid: str | None = None) -> set[str]:
+    """Pages folded into an earlier page of their series (issue #559): the sidebar shows one line per series."""
+    out: set[str] = set()
+    for g in gwn.groups_of(m):
+        if gid not in (None, g["id"]):
+            continue
+        seen: set[str] = set()
+        for e in gwn.entries(m, g["id"]):
+            name = e.get("series")
+            if name and name in seen:
+                out.add(e["page"])
+            elif name:
+                seen.add(name)
+    return out
+
+
 def unlisted_in_sidebar(sidebar: str, m: dict) -> list[str]:
-    """Every manifest page (and outside link) the sidebar text does not link."""
+    """Every manifest page (and outside link) the sidebar text does not link; a series is one line."""
     listed = set(PAGE_LINK.findall(sidebar))
-    missing = sorted(set(gwn.all_page_names(m)) - listed)
+    missing = sorted(set(gwn.all_page_names(m)) - listed - series_followers(m))
     for links in (m.get("links") or {}).values():
         missing += [e["url"] for e in links if e["url"] not in sidebar]
     return missing
@@ -362,7 +378,7 @@ def test_the_sidebar_links_each_page_of_each_group_once_plus_the_full_list():
     shown = [g for g in gwn.groups_of(m) if g["id"] != gwn.TOP_GROUP]
     assert len(blocks) == len(shown) >= MIN_SIDEBAR_GROUPS
     for group, block in zip(shown, blocks, strict=True):
-        expected = len(gwn.entries(m, group["id"])) + len(gwn.link_entries(m, group["id"]))
+        expected = len(gwn.entries(m, group["id"])) - len(series_followers(m, group["id"])) + len(gwn.link_entries(m, group["id"]))
         assert len(LINK_ANY.findall(block)) == expected + 1, f"{group['id']}: links do not match {expected} pages (+ the Full list link)"
 
 
@@ -905,12 +921,10 @@ TRACKS = {
         ),
     ),
     "build": (
-        "Track 5: Build and operate",
+        "Track 5: Other clouds and enterprise practice",
         (
-            "Fork-Private-Stacks", "Labs-Break-It", "Build-It-From-Zero", "Teardown-Checklist", "From-Commit-to-Pipeline",
             "Why-the-Clouds-Differ", "Provider-AWS-Account", "Provider-Azure-Account", "Provider-GCP-Account",
             "Enterprise-Networks", "Enterprise-Change-Management", "Working-in-a-Company", "Careers-Roles",
-            "How-This-Project-Is-Planned", "Project-Status", "Repository-Growth", "Screenshots-Policy",
         ),
     ),
 }
@@ -940,11 +954,59 @@ def track_problems(m: dict) -> list[str]:
 
 def test_the_five_topic_tracks_exist_with_the_pages_the_brief_names():
     m = manifest()
-    assert sum(len(prefixes) for _, prefixes in TRACKS.values()) >= 70, "the guard collected too few page names"
+    assert sum(len(prefixes) for _, prefixes in TRACKS.values()) >= 55, "the guard collected too few page names"
     assert track_problems(m) == []
     order = [g["id"] for g in gwn.groups_of(m)]
     assert [i for i in order if i in TRACK_ORDER] == TRACK_ORDER
     assert order.index("core") < order.index("foundations")  # the core path stays the first block
+
+
+RUNS_PAGES = (
+    "Fork-Private-Stacks-and-the-Pipeline", "Labs-Break-It-on-Purpose", "Build-It-From-Zero-Accounts-to-Stage-1",
+    "Variables-Tfvars-and-Secrets", "Teardown-Checklist",
+    "Self-Hosting-When-and-Why-with-SearXNG-as-the-Worked-Example", "Twingate-Service-Accounts-in-CAH",
+    "Zero-Trust-at-Home-Two-Connectors-and-Failover", "Why-Not-Private-Droplets-Yet", "Why-I-Picked-These-Tools",
+    "From-Commit-to-Pipeline", "Trace-One-Change-End-to-End", "How-This-Project-Is-Planned", "Project-Status",
+    "Repository-Growth", "Screenshots-Policy",
+)
+
+
+def runs_problems(m: dict) -> list[str]:
+    """Every way the `runs` group (issue #560) is not an unnumbered, non-track group between the tracks and Reference."""
+    problems = []
+    order = [g["id"] for g in gwn.groups_of(m)]
+    if "runs" not in order:
+        return ["no runs group"]
+    group = next(g for g in gwn.groups_of(m) if g["id"] == "runs")
+    if group.get("numbered") or group.get("track"):
+        problems.append("runs must not be numbered or a track")
+    if not order.index("build") < order.index("runs") < order.index("reference"):
+        problems.append("runs must sit after build and before reference")
+    names = [e["page"] for e in gwn.entries(m, "runs")]
+    if names != list(RUNS_PAGES):
+        problems.append(f"runs pages differ: {sorted(set(names) ^ set(RUNS_PAGES))}")
+    return problems
+
+
+def test_the_runs_group_sits_after_track_five_and_before_reference_with_sixteen_pages():
+    m = manifest()
+    assert len(RUNS_PAGES) == 16
+    assert runs_problems(m) == []
+
+
+def test_the_runs_check_bites_when_the_group_moves_or_loses_a_page():
+    m = manifest()
+    m["pages"]["runs"].pop()
+    assert any(p.startswith("runs pages differ") for p in runs_problems(m))
+    m = manifest()
+    groups = m["groups"]
+    runs = next(g for g in groups if g["id"] == "runs")
+    groups.remove(runs)
+    groups.insert(0, runs)
+    assert any("after build and before reference" in p for p in runs_problems(m))
+    m = manifest()
+    next(g for g in m["groups"] if g["id"] == "runs")["numbered"] = True
+    assert "runs must not be numbered or a track" in runs_problems(m)
 
 
 def test_the_track_check_bites_when_a_page_or_a_track_is_missing():

@@ -100,7 +100,8 @@ groups:
   - {id: defend, title: "Track 2: Defend and detect", order: curated, numbered: true, track: true}
   - {id: privacy, title: "Track 3: Privacy, anonymity and cryptocurrency", order: curated, numbered: true, track: true}
   - {id: grc, title: "Track 4: GRC and law", order: curated, numbered: true, track: true}
-  - {id: build, title: "Track 5: Build and operate", order: curated, numbered: true, track: true}
+  - {id: build, title: "Track 5: Other clouds and enterprise practice", order: curated, numbered: true, track: true}
+  - {id: runs, title: "How this project runs", order: curated}
   - {id: reference, title: "Reference", order: sorted}
 
 links:
@@ -130,7 +131,8 @@ goals:
   - {who: "Track 2, Defend and detect: defense, honeypots and monitoring", page: Packet-Filters-Compared-iptables-nftables-ufw-pf}
   - {who: "Track 3, Privacy, anonymity and cryptocurrency", page: Cryptography-Fundamentals-Symmetric-Asymmetric-Hashing-Certificates-and-Keys}
   - {who: "Track 4, GRC and law: risk, privacy law, continuity and backups", page: The-CIA-Triad-Confidentiality-Integrity-Availability}
-  - {who: "Track 5, Build and operate: stages, other clouds, enterprise practice", page: Fork-Private-Stacks-and-the-Pipeline}
+  - {who: "Track 5, Other clouds and enterprise practice: AWS, Azure, GCP, company IT", page: Why-the-Clouds-Differ}
   - {who: "Privacy and anonymity", page: Privacy-Security-and-Anonymity-Three-Different-Things-and-Why-There-Is-No-Silver-Bullet}
   - {who: "Cryptocurrency, for people in IT", page: Blockchain-Fundamentals-Hashes-Blocks-Nodes-Consensus-and-Forks}
+  - {who: "How this project runs: stage guides, design and process", page: Fork-Private-Stacks-and-the-Pipeline}
   - {who: "Compliance and privacy law", page: GRC-Governance-Risk-and-Compliance-in-Plain-Terms-Laws-Frameworks-and-Attestations}
