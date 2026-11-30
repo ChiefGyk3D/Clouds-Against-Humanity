@@ -80,15 +80,12 @@ file does not match the manifest. -->
 </details>
 <details><summary><b>Track 2: Defend and detect</b> (38)</summary>
 
+- [Deception and honeypots](Deception-and-Honeypots-Start-Here.md)
 <details><summary>Network and host defense (9)</summary>
 
 - [Packet filters compared](Packet-Filters-Compared-iptables-nftables-ufw-pf.md) · [IDS and IPS: Snort and Suricata](IDS-and-IPS-Snort-and-Suricata.md) · [File integrity and alerting](File-Integrity-and-Alerting-Tripwire-AIDE-Wazuh.md) · [Rate limiting at every layer](Rate-Limiting-at-Every-Layer.md)
 - [Plan for failure: blast radius and assuming breach](Plan-for-Failure-Blast-Radius-and-Assuming-Breach.md) · [Attack surface: list, shrink, measure](Attack-Surface-List-Shrink-Measure.md) (draft) · [Attack surface map: layer by layer](Attack-Surface-Map-Layer-by-Layer.md) (draft)
 - [The DMZ and hardening an internet-facing host](The-DMZ-and-Hardening-a-Host-That-Faces-the-Internet.md) (draft) · [DMZ hardening checklist](DMZ-Hardening-Checklist.md) (draft)
-</details>
-<details><summary>Deception and honeypots (1)</summary>
-
-- [Deception and honeypots](Deception-and-Honeypots-Start-Here.md)
 </details>
 <details><summary>Detection and monitoring (14)</summary>
 

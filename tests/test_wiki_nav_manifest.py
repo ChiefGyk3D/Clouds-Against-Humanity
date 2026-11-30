@@ -91,7 +91,8 @@ def test_the_special_pages_are_not_listed():
 def test_the_manifest_has_the_themes_the_issue_asks_for():
     # Issue #416: the theme groups became topic tracks, so a theme is now a group title or a subgroup title.
     m = manifest()
-    subgroups = [e["subgroup"] for pages in m["pages"].values() for e in pages if e.get("subgroup")]
+    # A series (issue #559) names a theme too: the deception lessons are one series, one sidebar line.
+    subgroups = [e[k] for pages in m["pages"].values() for e in pages for k in ("subgroup", "series") if e.get(k)]
     titles = " ".join([g["title"].lower() for g in gwn.groups_of(m)] + [s.lower() for s in subgroups])
     for theme in (
         "start here", "core path", "os and linux", "networking", "identity and secrets",
