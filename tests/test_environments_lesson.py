@@ -106,8 +106,13 @@ def test_guards_bite():
 
 
 def test_registered_everywhere():
-    for page in ("_Sidebar.md", "Contents.md", "Reading-Order.md", "Build-and-Destroy-Stack-Per-Service.md"):
+    for page in ("_Sidebar.md", "Contents.md", "Reading-Order.md"):
         assert NAME in (WIKI / page).read_text(), page
+    # The build and destroy lesson was split into a hub and parts (issue #562): the link may sit in any of them.
+    stem = "Build-and-Destroy-Stack-Per-Service"
+    lesson = [WIKI / f"{stem}.md", *sorted(WIKI.glob(f"{stem}-Part-*.md"))]
+    assert len(lesson) >= 4, "the build and destroy lesson has no parts"
+    assert NAME in "\n".join(p.read_text(encoding="utf-8") for p in lesson), "the lesson does not link the environments page"
     glossary = glossary_text(WIKI)
     for term in ("Environment (deployment)", "Promotion", "Staging", "Trunk-based development"):
         assert f"| **{term}** |" in glossary, term

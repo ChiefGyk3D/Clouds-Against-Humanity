@@ -39,7 +39,7 @@ If you only read one page, read [Why ZTNA and not a VPN](Why-ZTNA-Not-a-VPN.md):
 
 ### Start here, by topic track and by goal
 
-- **Track 1, Foundations: OS, networking, identity, code and web hosting**: [Git from zero](Git-From-Zero.md) (43 pages: 28 verified, 13 draft, 1 est. steps, 1 unbuilt)
+- **Track 1, Foundations: OS, networking, identity, code and web hosting**: [Git from zero](Git-From-Zero.md) (47 pages: 32 verified, 13 draft, 1 est. steps, 1 unbuilt)
 - **Track 2, Defend and detect: defense, honeypots and monitoring**: [Packet filters compared](Packet-Filters-Compared-iptables-nftables-ufw-pf.md) (38 pages: 15 verified, 14 draft, 7 est. steps, 2 unbuilt)
 - **Track 3, Privacy, anonymity and cryptocurrency**: [Cryptography fundamentals](Cryptography-Fundamentals-Symmetric-Asymmetric-Hashing-Certificates-and-Keys.md) (20 pages: 20 draft)
 - **Track 4, GRC and law: risk, privacy law, continuity and backups**: [The CIA triad](The-CIA-Triad-Confidentiality-Integrity-Availability.md) (9 pages: 2 verified, 7 draft)
@@ -49,7 +49,7 @@ If you only read one page, read [Why ZTNA and not a VPN](Why-ZTNA-Not-a-VPN.md):
 - **How this project runs: stage guides, design and process**: [Fork, private stacks, the pipeline](Fork-Private-Stacks-and-the-Pipeline.md)
 - **Compliance and privacy law**: [GRC in plain terms](GRC-Governance-Risk-and-Compliance-in-Plain-Terms-Laws-Frameworks-and-Attestations.md)
 
-All 190 pages of this wiki, grouped by theme with one line on what each is for, are on [Contents](Contents.md). Pages marked draft, est. steps or unbuilt say so in their own banner; Contents explains the markers.
+All 194 pages of this wiki, grouped by theme with one line on what each is for, are on [Contents](Contents.md). Pages marked draft, est. steps or unbuilt say so in their own banner; Contents explains the markers.
 
 <!-- END GENERATED PAGE MAP -->
 

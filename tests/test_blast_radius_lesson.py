@@ -125,7 +125,7 @@ def test_glossary_has_exactly_one_blast_radius_row_and_it_links_the_lesson():
     assert PAGE.name in rows[0]
     # both earlier references are kept
     assert "WordPress-at-Scale-CDN-WAF-and-CI.md#tenant-isolation" in rows[0]
-    assert "Build-and-Destroy-Stack-Per-Service.md#why-one-stack-per-service" in rows[0]
+    assert "Build-and-Destroy-Stack-Per-Service-Part-1-Why-and-How-Stacks-Are-Split-and-the-Lab-Script.md#why-one-stack-per-service" in rows[0]
 
 
 def test_glossary_defines_assume_breach_and_defense_in_depth():
