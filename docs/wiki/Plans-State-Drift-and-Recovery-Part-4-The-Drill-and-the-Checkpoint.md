@@ -10,6 +10,8 @@ Previous: [Moving and losing state](Plans-State-Drift-and-Recovery-Part-3-Moving
 
 > **Prerequisites.** [OpenTofu from zero: init, plan, apply, destroy](OpenTofu-From-Zero.md) (installing `tofu`, the init, plan, apply, destroy cycle and what a provider is), or the same ideas from [What is infrastructure as code](What-Is-Infrastructure-as-Code.md); a terminal ([The terminal and your first script](Terminal-and-Your-First-Script.md)); and, for the exercises, OpenTofu on your own computer (written for 1.8 or newer, est.; the exercises were run on 1.12.6). `jq` is used in the Bash exercises that read JSON (PowerShell users need nothing extra). About 3 hours for all the free exercises (est.); the reading alone is about 45 minutes (est.).
 
+## Hands-on: exercise 11, the drill (from the Hands-on section of the original page)
+
 ### Exercise 11: the drill (break it on purpose, recover from a state copy)
 
 This one is a small version of an incident. A script damages a practice lab in three ways at once; you recover using only the safety copy of the state that the script leaves in a `backups` folder. Read the whole script before you run it: it deletes and overwrites files, but only inside the lab folder, and it refuses to run if the lab marker file is missing.

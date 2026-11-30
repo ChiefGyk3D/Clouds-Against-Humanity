@@ -3,9 +3,10 @@
 <!-- BEGIN GENERATED PAGE CONTENTS: rewritten from the page's own headings by scripts/gen_wiki_nav.py; edit the headings, not this block -->
 **On this page:**
 
-- [Exercise 8: rename, and lost state](#exercise-8-rename-and-lost-state)
-- [Exercise 9: import, `state rm` and `removed`](#exercise-9-import-state-rm-and-removed)
-- [Exercise 10: lifecycle seat belts, and `-target`](#exercise-10-lifecycle-seat-belts-and--target)
+- [Hands-on: exercises 8 to 10 (from the Hands-on section of the original page)](#hands-on-exercises-8-to-10-from-the-hands-on-section-of-the-original-page)
+  - [Exercise 8: rename, and lost state](#exercise-8-rename-and-lost-state)
+  - [Exercise 9: import, `state rm` and `removed`](#exercise-9-import-state-rm-and-removed)
+  - [Exercise 10: lifecycle seat belts, and `-target`](#exercise-10-lifecycle-seat-belts-and--target)
 <!-- END GENERATED PAGE CONTENTS -->
 
 Part 3 of 4 of [OpenTofu plans, state, drift and recovery](Plans-State-Drift-and-Recovery.md): Exercises 8 to 10.
@@ -17,6 +18,8 @@ Previous: [State, locking and drift exercises](Plans-State-Drift-and-Recovery-Pa
 > **Status: written from OpenTofu's documentation; every free exercise's Bash commands were run on 2026-10-22, and the PowerShell versions were not.** The behavior claims are cited to [opentofu.org/docs](https://opentofu.org/docs/) in the claims register at the end, with the date each page was read. The documentation site showed version 1.13 as current that day; the commands were run with OpenTofu **1.12.6** (the version this repository's CI pins) on Linux, with `hashicorp/local` 2.9.1 and `hashicorp/random` 3.9.1 (the newest releases on [registry.opentofu.org](https://registry.opentofu.org/) that day; the exercises ask for `~> 2.5` and `~> 3.6`). Output shown is trimmed and the generated names and ids will differ on your machine. The PowerShell commands are **est.** (estimates): there was no PowerShell on the machine that ran the exercises, so I wrote them to mirror the Bash ones and did not run them. Nothing on this page is applied to this repository's real stacks, and none of it asks you to run `tofu` against them.
 
 > **Prerequisites.** [OpenTofu from zero: init, plan, apply, destroy](OpenTofu-From-Zero.md) (installing `tofu`, the init, plan, apply, destroy cycle and what a provider is), or the same ideas from [What is infrastructure as code](What-Is-Infrastructure-as-Code.md); a terminal ([The terminal and your first script](Terminal-and-Your-First-Script.md)); and, for the exercises, OpenTofu on your own computer (written for 1.8 or newer, est.; the exercises were run on 1.12.6). `jq` is used in the Bash exercises that read JSON (PowerShell users need nothing extra). About 3 hours for all the free exercises (est.); the reading alone is about 45 minutes (est.).
+
+## Hands-on: exercises 8 to 10 (from the Hands-on section of the original page)
 
 ### Exercise 8: rename, and lost state
 

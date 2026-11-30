@@ -3,11 +3,12 @@
 <!-- BEGIN GENERATED PAGE CONTENTS: rewritten from the page's own headings by scripts/gen_wiki_nav.py; edit the headings, not this block -->
 **On this page:**
 
-- [Exercise 3: a saved plan, a reviewer script and a stale plan](#exercise-3-a-saved-plan-a-reviewer-script-and-a-stale-plan)
-- [Exercise 4: look at the state, and find the secret in it](#exercise-4-look-at-the-state-and-find-the-secret-in-it)
-- [Exercise 5: locking, from two terminals](#exercise-5-locking-from-two-terminals)
-- [Exercise 6: create drift, see it, then revert and accept](#exercise-6-create-drift-see-it-then-revert-and-accept)
-- [Exercise 7: the index shift](#exercise-7-the-index-shift)
+- [Hands-on: exercises 3 to 7 (from the Hands-on section of the original page)](#hands-on-exercises-3-to-7-from-the-hands-on-section-of-the-original-page)
+  - [Exercise 3: a saved plan, a reviewer script and a stale plan](#exercise-3-a-saved-plan-a-reviewer-script-and-a-stale-plan)
+  - [Exercise 4: look at the state, and find the secret in it](#exercise-4-look-at-the-state-and-find-the-secret-in-it)
+  - [Exercise 5: locking, from two terminals](#exercise-5-locking-from-two-terminals)
+  - [Exercise 6: create drift, see it, then revert and accept](#exercise-6-create-drift-see-it-then-revert-and-accept)
+  - [Exercise 7: the index shift](#exercise-7-the-index-shift)
 <!-- END GENERATED PAGE CONTENTS -->
 
 Part 2 of 4 of [OpenTofu plans, state, drift and recovery](Plans-State-Drift-and-Recovery.md): Exercises 3 to 7.
@@ -19,6 +20,8 @@ Previous: [Reading plans, state and drift](Plans-State-Drift-and-Recovery-Part-1
 > **Status: written from OpenTofu's documentation; every free exercise's Bash commands were run on 2026-10-22, and the PowerShell versions were not.** The behavior claims are cited to [opentofu.org/docs](https://opentofu.org/docs/) in the claims register at the end, with the date each page was read. The documentation site showed version 1.13 as current that day; the commands were run with OpenTofu **1.12.6** (the version this repository's CI pins) on Linux, with `hashicorp/local` 2.9.1 and `hashicorp/random` 3.9.1 (the newest releases on [registry.opentofu.org](https://registry.opentofu.org/) that day; the exercises ask for `~> 2.5` and `~> 3.6`). Output shown is trimmed and the generated names and ids will differ on your machine. The PowerShell commands are **est.** (estimates): there was no PowerShell on the machine that ran the exercises, so I wrote them to mirror the Bash ones and did not run them. Nothing on this page is applied to this repository's real stacks, and none of it asks you to run `tofu` against them.
 
 > **Prerequisites.** [OpenTofu from zero: init, plan, apply, destroy](OpenTofu-From-Zero.md) (installing `tofu`, the init, plan, apply, destroy cycle and what a provider is), or the same ideas from [What is infrastructure as code](What-Is-Infrastructure-as-Code.md); a terminal ([The terminal and your first script](Terminal-and-Your-First-Script.md)); and, for the exercises, OpenTofu on your own computer (written for 1.8 or newer, est.; the exercises were run on 1.12.6). `jq` is used in the Bash exercises that read JSON (PowerShell users need nothing extra). About 3 hours for all the free exercises (est.); the reading alone is about 45 minutes (est.).
+
+## Hands-on: exercises 3 to 7 (from the Hands-on section of the original page)
 
 ### Exercise 3: a saved plan, a reviewer script and a stale plan
 
