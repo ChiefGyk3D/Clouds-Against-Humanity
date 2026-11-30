@@ -979,6 +979,8 @@ def runs_problems(m: dict) -> list[str]:
     if "runs" not in order:
         return ["no runs group"]
     group = next(g for g in gwn.groups_of(m) if g["id"] == "runs")
+    if group["title"] != "How this project runs":
+        problems.append(f"runs title {group['title']!r}")
     if group.get("numbered") or group.get("track"):
         problems.append("runs must not be numbered or a track")
     if not order.index("build") < order.index("runs") < order.index("reference"):
@@ -1005,6 +1007,9 @@ def test_the_runs_check_bites_when_the_group_moves_or_loses_a_page():
     groups.remove(runs)
     groups.insert(0, runs)
     assert any("after build and before reference" in p for p in runs_problems(m))
+    m = manifest()
+    next(g for g in m["groups"] if g["id"] == "runs")["title"] = "Runs"
+    assert any(p.startswith("runs title") for p in runs_problems(m))
     m = manifest()
     next(g for g in m["groups"] if g["id"] == "runs")["numbered"] = True
     assert "runs must not be numbered or a track" in runs_problems(m)

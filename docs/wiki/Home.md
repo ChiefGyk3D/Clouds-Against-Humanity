@@ -233,7 +233,7 @@ All 176 pages of this wiki, grouped the way [Contents](Contents.md) groups them,
 
 ### How this project runs
 
-- [Fork, private stacks, the pipeline](Fork-Private-Stacks-and-the-Pipeline.md): Make your own private copy, learn which settings are demo values and where the pipeline starts; step 1 of the build track.
+- [Fork, private stacks, the pipeline](Fork-Private-Stacks-and-the-Pipeline.md): Make your own private copy, learn which settings are demo values and where the pipeline starts; the starting point for building your own copy.
 - [Labs: break it on purpose](Labs-Break-It-on-Purpose.md): Five labs where you weaken a safety property on your computer and predict which check will object, for builders.
 - [Build it: zero accounts to stage 1](Build-It-From-Zero-Accounts-to-Stage-1.md): The stage guides put in order, with accounts named early and a check at each step, ending in teardown; for learners replicating the build.
 - [Variables, tfvars and secrets](Variables-Tfvars-and-Secrets.md): Where each value belongs: a variable, a tfvars file, Doppler or the cost file, for builders.

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Page entries of the runs group; the fields are explained in index.yaml.
-- {page: Fork-Private-Stacks-and-the-Pipeline, title: "Fork, private stacks, the pipeline", audience: "builder", subgroup: "Stage guides and design", desc: "Make your own private copy, learn which settings are demo values and where the pipeline starts; step 1 of the build track."}
+- {page: Fork-Private-Stacks-and-the-Pipeline, title: "Fork, private stacks, the pipeline", audience: "builder", subgroup: "Stage guides and design", desc: "Make your own private copy, learn which settings are demo values and where the pipeline starts; the starting point for building your own copy."}
 - {page: Labs-Break-It-on-Purpose, title: "Labs: break it on purpose", audience: "builder", subgroup: "Stage guides and design", desc: "Five labs where you weaken a safety property on your computer and predict which check will object, for builders."}
 - {page: Build-It-From-Zero-Accounts-to-Stage-1, title: "Build it: zero accounts to stage 1", audience: "builder", subgroup: "Stage guides and design", desc: "The stage guides put in order, with accounts named early and a check at each step, ending in teardown; for learners replicating the build."}
 - {page: Variables-Tfvars-and-Secrets, title: "Variables, tfvars and secrets", audience: "builder", subgroup: "Stage guides and design", desc: "Where each value belongs: a variable, a tfvars file, Doppler or the cost file, for builders."}

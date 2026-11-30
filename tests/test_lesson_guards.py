@@ -79,6 +79,21 @@ def nav_entries() -> dict[str, str]:
     return found
 
 
+@functools.cache
+def series_sidebar_entries() -> dict[str, str]:
+    """page name -> the sidebar link text its series is shown as ("[Series name](First-Page.md)"), for every page
+    that carries a `series` in the manifest."""
+    manifest = gen_wiki_nav.read_manifest(ROOT)
+    found = {}
+    for entries in manifest["pages"].values():
+        first: dict[str, str] = {}
+        for e in entries:
+            if e.get("series"):
+                first.setdefault(e["series"], e["page"])
+                found[e["page"]] = f"[{e['series']}]({first[e['series']]}.md)"
+    return found
+
+
 def lesson_pages() -> list[str]:
     """The discovery rule: a page is a lesson when its docs/wiki/_nav/ entry carries a `status` AND the page has a
     `## Claims register` section. Those two together are what every old per-lesson file guarded; the status-only
@@ -306,6 +321,12 @@ def test_page_is_registered_and_glossary_anchors_resolve(name):
     for special in NAV_PLACES:
         if special in c.get("nav_places_skip", ()):
             continue
+        if special == "_Sidebar.md" and name in series_sidebar_entries():
+            # A page folded into a series (issue #559) shows in the sidebar as its series line, a link to the
+            # first page of the series; Contents still lists it by file name.
+            shown = series_sidebar_entries()[name]
+            assert shown in read(WIKI / special), fail(name, "registered in the sidebar as its series entry", shown)
+            continue
         assert f"{name}.md" in read(WIKI / special), fail(name, "registered in navigation file", special)
     assert glossary_rows(name) >= c["min_glossary_rows"], fail(name, "glossary rows for the new terms", f"{glossary_rows(name)} < {c['min_glossary_rows']}")
     anchors = glossary_anchors(name)
@@ -324,6 +345,15 @@ REGISTER_BAD = "## Claims register\n\n| Claim | Source | Status |\n|---|---|---|
 def test_guard_bites_register_status():
     assert rows_with_bad_status(REGISTER_BAD, ("Read",)) == ["X", "Z"]
     assert rows_with_bad_status("## Claims register\n\n| Claim | Source | Status |\n|---|---|---|\n| X | y | Read |\n", ("Read",)) == []
+
+
+def test_guard_finds_series_pages_by_their_series_entry():
+    entries = series_sidebar_entries()
+    assert len(entries) >= 11, "the series guard collected too few pages"
+    assert entries["Deception-and-Honeypots-Cloud-Cowrie-Weekend"] == "[Deception and honeypots](Deception-and-Honeypots-Start-Here.md)"
+    assert entries["Deception-and-Honeypots-Cloud-Cowrie-Weekend"] in read(WIKI / "_Sidebar.md")
+    assert "[Not the series](Deception-and-Honeypots-Start-Here.md)" not in read(WIKI / "_Sidebar.md")
+    assert "Deception-and-Honeypots-Cloud-Cowrie-Weekend.md" in read(WIKI / "Contents.md")
 
 
 def test_guard_bites_addresses():
