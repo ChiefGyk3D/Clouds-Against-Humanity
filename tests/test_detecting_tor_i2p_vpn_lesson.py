@@ -410,7 +410,7 @@ def test_what_the_wiki_already_teaches_is_stated_from_the_pages_and_the_gap_is_n
                  "Logs-SIEM-and-Detection-Basics"):
         assert page in section, page
     assert "Zeek" in section and "no page in the wiki teaches it" in section.lower()
-    ids = (WIKI / "IDS-and-IPS-Snort-and-Suricata.md").read_text(encoding="utf-8")
+    ids = "\n".join(p.read_text(encoding="utf-8") for p in sorted(WIKI.glob("IDS-and-IPS-Snort-and-Suricata*.md")))  # hub and parts (#562)
     wazuh = (WIKI / "Wazuh-SIEM-and-Data-Pipelines.md").read_text(encoding="utf-8")
     assert "ja3" in ids and "pfSense" in ids  # what the page says the IDS lesson teaches really is there
     assert "CDB" not in wazuh and "Syscollector" not in wazuh  # and the gap it names is real

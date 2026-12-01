@@ -19,16 +19,23 @@ import sys
 from pathlib import Path
 
 import pytest
-from wikitext import glossary_text
+from wikitext import glossary_text, page_text
 
 WIKI = Path(__file__).resolve().parent.parent / "docs" / "wiki"
 PAGE = WIKI / "IDS-and-IPS-Snort-and-Suricata.md"
+# The lesson is a hub and four parts (issue #562): the checks read the hub and every part, as one text.
+PARTS = sorted(WIKI.glob("IDS-and-IPS-Snort-and-Suricata-Part-*.md"))
 FENCE = re.compile(r"^```(\w*)\n(.*?)^```$", re.MULTILINE | re.DOTALL)
 DOC_NETS = [ipaddress.ip_network(n) for n in ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24")]
 
 
+def hub_text() -> str:
+    return page_text(PAGE)
+
+
 def text() -> str:
-    return PAGE.read_text(encoding="utf-8")
+    assert len(PARTS) == 4, "the lesson has lost a part"
+    return "\n".join(page_text(p) for p in (PAGE, *PARTS))
 
 
 def one_block(lang: str, marker: str) -> str:
@@ -252,7 +259,7 @@ def test_sibling_lessons_are_linked_by_exact_name_but_not_from_the_next_line():
     for name in ("Packet-Filters-Compared-iptables-nftables-ufw-pf", "File-Integrity-and-Alerting-Tripwire-AIDE-Wazuh",
                  "Rate-Limiting-at-Every-Layer"):
         assert f"]({name}.md" in page, name
-    nxt = [line for line in page.splitlines() if line.startswith("Next:")]
+    nxt = [line for line in hub_text().splitlines() if line.startswith("Next:")]
     assert len(nxt) == 1 and "Packet-Filters" not in nxt[0] and "File-Integrity" not in nxt[0] and "Rate-Limiting" not in nxt[0]
     # The sibling lessons are in the wiki, so the old 'may not resolve until it merges' caveat is gone (issue #444).
     assert "may not resolve until" not in page
