@@ -103,7 +103,7 @@ The same loop the rest of the project uses ([Why this exists](Why-This-Exists.md
 ## Checkpoint
 
 - What is the difference between an IDS and an IPS, and why is an IPS rule more expensive to get wrong?
-- Name three of the four ways a passive sensor gets its copy of the traffic, and one limit of each.
+- Name three ways a sensor gets its traffic, and one limit of each.
 - What can a network sensor still see when the traffic is TLS 1.3, and what does Encrypted Client Hello take away?
 - Where would you put one sensor on the small network you drew, and what would you miss by putting it there?
 - Which of Snort 2, Snort 3 and Suricata is at end of life, according to the vendor's own post, and what follows from it?
