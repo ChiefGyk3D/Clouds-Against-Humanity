@@ -13,11 +13,18 @@ from pathlib import Path
 
 WIKI = Path(__file__).resolve().parent.parent / "docs" / "wiki"
 PAGE = WIKI / "Rate-Limiting-at-Every-Layer.md"
+# The lesson was split into a hub and parts (issue #562); the scripts and output blocks sit in the parts.
+PAGES = [PAGE, *sorted(WIKI.glob("Rate-Limiting-at-Every-Layer-Part-*.md"))]
 FENCE = re.compile(r"^```(\w*)\n(.*?)^```$", re.MULTILINE | re.DOTALL)
 
 
+def lesson_text() -> str:
+    return "\n".join(path.read_text(encoding="utf-8") for path in PAGES)
+
+
 def blocks(tag: str) -> list[str]:
-    return [b for t, b in FENCE.findall(PAGE.read_text(encoding="utf-8")) if t == tag]
+    text = lesson_text()
+    return [b for t, b in FENCE.findall(text) if t == tag]
 
 
 def script(marker: str) -> str:
@@ -79,12 +86,12 @@ def test_the_demo_prints_no_key_and_the_page_has_no_key_shaped_literal(tmp_path)
     assert "token_hex" in code  # keys are made at run time
     out = run(code, tmp_path, "apikeys.py")
     assert not re.search(r"\b[0-9a-f]{16}\b", out)
-    text = PAGE.read_text(encoding="utf-8")
+    text = lesson_text()
     assert not re.search(r"Bearer [A-Za-z0-9_\-]{16,}", text)
 
 
 def test_the_lab_only_publishes_on_loopback():
-    text = PAGE.read_text(encoding="utf-8")
+    text = lesson_text()
     ports = re.findall(r"-p (\S+):\d+:\d+", text)
     assert ports and all(p == "127.0.0.1" for p in ports)
     assert "docker.sock" not in text and "--privileged" not in text

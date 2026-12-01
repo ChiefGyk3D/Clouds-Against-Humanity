@@ -6,7 +6,7 @@ page does not match the manifest. -->
 
 > Unfamiliar word or acronym? The [Glossary](Glossary.md) defines it.
 
-Every page of this wiki appears here once (194 pages), grouped by theme, with a line on what it is for and who it is for. If you do not know where to begin, take the numbered core path; [Reading order](Reading-Order.md) has the same pages with time estimates and checkpoints, and [Start here if you are new](Start-Here-If-You-Are-New.md) is the gentlest first page.
+Every page of this wiki appears here once (198 pages), grouped by theme, with a line on what it is for and who it is for. If you do not know where to begin, take the numbered core path; [Reading order](Reading-Order.md) has the same pages with time estimates and checkpoints, and [Start here if you are new](Start-Here-If-You-Are-New.md) is the gentlest first page.
 
 Some pages carry a status marker, copied from the page's own banner:
 
@@ -22,7 +22,7 @@ A page with no marker has no such banner. It may still say what was and was not 
 - [Core path: read in this order](#core-path-read-in-this-order) (21)
 - [Track 1: Foundations](#track-1-foundations) (47)
 - [Security tools and threat modeling](#security-tools-and-threat-modeling) (8)
-- [Track 2: Defend and detect](#track-2-defend-and-detect) (38)
+- [Track 2: Defend and detect](#track-2-defend-and-detect) (42)
 - [Track 3: Privacy, anonymity and cryptocurrency](#track-3-privacy-anonymity-and-cryptocurrency) (20)
 - [Track 4: GRC and law](#track-4-grc-and-law) (9)
 - [Track 5: Other clouds and enterprise practice](#track-5-other-clouds-and-enterprise-practice) (16)
@@ -140,7 +140,7 @@ A page with no marker has no such banner. It may still say what was and was not 
 
 ## Track 2: Defend and detect
 
-38 pages: 15 verified, 14 draft, 7 est. steps, 2 unbuilt
+42 pages: 19 verified, 14 draft, 7 est. steps, 2 unbuilt
 
 | Step | Page | What it is for and who it is for | Audience | Status |
 | --- | --- | --- | --- | --- |
@@ -148,40 +148,44 @@ A page with no marker has no such banner. It may still say what was and was not 
 | 2 | [IDS and IPS: Snort and Suricata](IDS-and-IPS-Snort-and-Suricata.md) | Lesson D2: what an IDS and an IPS are, where a sensor can watch and why an IPS is riskier, for learners. | learner |  |
 | 3 | [File integrity and alerting](File-Integrity-and-Alerting-Tripwire-AIDE-Wazuh.md) | Lesson D3: file integrity monitoring, baselines and what to watch, with Tripwire, AIDE, Wazuh, auditd and fail2ban, for learners. | learner |  |
 | 4 | [Rate limiting at every layer](Rate-Limiting-at-Every-Layer.md) | Lesson D4: the main limiting algorithms, what to count by and what each layer can see, for learners who run a service. | learner |  |
-| 5 | [Plan for failure: blast radius and assuming breach](Plan-for-Failure-Blast-Radius-and-Assuming-Breach.md) | Blast radius, assume breach and defense in depth as one mindset question to ask of any system. | learner |  |
-| 6 | [Attack surface: list, shrink, measure](Attack-Surface-List-Shrink-Measure.md) | How to list every inbound port, address, account, token, dependency and person, how this project shrinks each, how to measure from outside, and what to log and alert on. | learner | draft |
-| 7 | [Attack surface map: layer by layer](Attack-Surface-Map-Layer-by-Layer.md) | The cloud account, Spacelift and CI, Doppler, Twingate, droplets, telemetry, edge and web tier: what to aim at, the control, the test, and what to log. | learner | draft |
-| 8 | [The DMZ and hardening an internet-facing host](The-DMZ-and-Hardening-a-Host-That-Faces-the-Internet.md) | What a DMZ is, what may talk to what in this project's unbuilt edge design, how to harden a public host, and what to log and alert on. | learner | draft |
-| 9 | [DMZ hardening checklist](DMZ-Hardening-Checklist.md) | A one-page printable checklist for hardening an internet-facing host, each line naming the repository check that covers it, plus what to log and what should alert. | learner | draft |
-| 10 | [Deception and honeypots: start here](Deception-and-Honeypots-Start-Here.md) | The hub for the deception track: what it covers, the three tracks of lessons and the safety rules that come first. | learner |  |
-| 11 | [What deception is](Deception-and-Honeypots-What-Deception-Is.md) | Lessons 1 and 2: decoys, lures, honeytokens and honeypots, and low versus high interaction; reading and paper exercises only. | learner | est. steps |
-| 12 | [Deception safety and law](Deception-and-Honeypots-Safety-and-Law.md) | Lesson 6: the eight minimums for running a decoy that attracts real attackers; read it before any hands-on lesson. Not legal advice. | learner | est. steps |
-| 13 | [Plant a canary token](Deception-and-Honeypots-Plant-a-Canary.md) | Lesson 3: build a local tripwire with a bait document, a link and a fake login and trip it yourself. | learner |  |
-| 14 | [Honeyfiles on a host you own](Deception-and-Honeypots-Honeyfiles-on-Your-Host.md) | Lesson 4: build a decoy file and a watcher that alerts when it is touched, on a host you own. | learner |  |
-| 15 | [Deception alerts in the SIEM](Deception-and-Honeypots-Alerts-in-the-SIEM.md) | Lesson 5: write detection logic over synthetic honeypot events and map it to ATT&CK, for learners wiring decoys into a SIEM. | learner |  |
-| 16 | [Design a honeynet](Deception-and-Honeypots-Design-a-Honeynet.md) | Lesson 10: design an isolated honeynet segment on paper and in a checker before installing anything, for home lab owners. | learner |  |
-| 17 | [T-Pot at home](Deception-and-Honeypots-T-Pot-at-Home.md) | Lesson 11: what the T-Pot honeypot bundle contains and how to keep it internal-only on your own hardware; nothing here was run. | learner | est. steps |
-| 18 | [Anatomy of a cloud honeypot](Deception-and-Honeypots-Cloud-Sensor-Anatomy.md) | Lesson 7: what a small internet-facing honeypot in your own cloud account needs to be safe; written from reading, nothing built. | learner | est. steps |
-| 19 | [Cloud Cowrie for a weekend](Deception-and-Honeypots-Cloud-Cowrie-Weekend.md) | Lesson 8: build, run and tear down a small Cowrie honeypot in your own cloud account for a fixed window; cloud steps were never run. | learner | est. steps |
-| 20 | [Read what arrived: Cowrie logs](Deception-and-Honeypots-Read-the-Sensor-Logs.md) | Lesson 9: read Cowrie logs with jq or PowerShell, count what visitors tried and spot a visitor who touched your decoy. | learner |  |
-| 21 | [A small example: the enterprise landscape](Small-Example-Enterprise-Landscape.md) | What this two-machine example leaves out and how a company would answer the same questions, for readers asking how it would be watched. | everyone |  |
-| 22 | [Logs, SIEM and detection basics](Logs-SIEM-and-Detection-Basics.md) | What a log, a metric, a trace and an alert are, and how a log line becomes a rule, for learners new to detection. | learner |  |
-| 23 | [Detection, Wazuh and the landscape](Detection-and-Monitoring-Wazuh-and-the-Landscape.md) | Detection after prevention fails, with Wazuh and the wider tool landscape; shipping logs is stage 2 and not built. | engineer | unbuilt |
-| 24 | [Wazuh SIEM and data pipelines](Wazuh-SIEM-and-Data-Pipelines.md) | What the Wazuh agent, server, indexer and dashboard each do and how a log line becomes an alert, with a free toy pipeline; the Wazuh parts were written from reading. | learner | est. steps |
-| 25 | [Detecting Tor, I2P and VPN on a network](Detecting-and-Managing-Tor-I2P-and-VPN-on-a-Network-the-Defenders-View.md) | Page 7 of the VPN, Tor and I2P series: where a network can watch, the public signals and their limits, list matching, blocking as a policy choice and a detection as a lead, with five diagrams and a free script. | learner | draft |
-| 26 | [Cloud telemetry: what and why](Cloud-Telemetry-What-and-Why.md) | Logs, metrics and traces, and why telemetry crosses a trust boundary; an unverified draft for engineers planning stage 2. | engineer | draft |
-| 27 | [Multiple sites and identity](Multiple-Sites-and-Identity.md) | What a site is, what breaks at two, and why a new site should be a settings file and not new code; an unverified draft for engineers. | engineer | draft |
-| 28 | [Telemetry crosses the trust boundary](Telemetry-Crosses-the-Trust-Boundary.md) | How telemetry moves between the cloud and the home SIEM without breaking the no-listener promise; an unverified draft for engineers. | engineer | draft |
-| 29 | [Reading a dashboard as an operator](Reading-a-Dashboard-as-an-Operator.md) | Ask what question each panel answers and what it would look like if the answer were bad; an unverified draft for operators. | operator | draft |
-| 30 | [Grafana basics from a blank page](Grafana-Basics-From-a-Blank-Page.md) | What a data source is, connecting Grafana to Prometheus, SQL and OpenSearch with a read-only account, then one panel and one alert; written from reading, not run. | builder | est. steps |
-| 31 | [Grafana dashboards](Grafana-Dashboards.md) | The three dashboards this repository ships and which question each answers; only tried with synthetic data. | operator |  |
-| 32 | [Lab: synthetic multi-site monitoring stack](Lab-Demo-Monitoring-Stack.md) | A hands-on synthetic multi-site monitoring stack where you predict what a silent site does, for builders. | builder |  |
-| 33 | [Build your own mini SOC](Build-Your-Own-Mini-SOC.md) | A springboard for building a small cloud security monitoring stack with a cost ceiling you set; an unverified draft for builders. | builder | draft |
-| 34 | [DFIR toolkits and live triage](DFIR-Toolkits-and-Live-Triage-SIFT-Velociraptor-KAPE-and-the-Incident-Response-Workflow.md) | SIFT, CAINE, Velociraptor, KAPE, FTK Imager and plaso from the owners' pages, live triage against dead-box imaging, an incident response workflow, and a free triage exercise on your own machine. | learner | draft |
-| 35 | [Stage 2 home-side runbook](Stage-2-Home-Side-Runbook.md) | What must exist at home before the cloud sends anything, for operators; the design is merged and nothing is applied. | operator | unbuilt |
-| 36 | [Open firmware and trustworthy hardware](Open-Firmware-and-Trustworthy-Hardware-coreboot-Heads-Nitrokey-and-Vendors-That-Ship-the-Intel-ME-Disabled.md) | What firmware is, coreboot, Heads with a Nitrokey, what a TPM and Secure Boot do not prove, and what Novacustom, System76, Purism and Tuxedo claim about the Intel ME, each dated, with a free read-only exercise. | learner | draft |
-| 37 | [Digital forensics foundations](Digital-Forensics-Foundations-Evidence-Handling-Chain-of-Custody-and-Order-of-Volatility.md) | Evidence handling, chain of custody and the order of volatility from RFC 3227, NIST SP 800-86 and SWGDE, with a free hash, image and verify exercise on a file you make. | learner | draft |
-| 38 | [Network, log and timeline forensics](Network-Log-and-Timeline-Forensics-Packet-Captures-Logs-and-Plaso.md) | Preserving a packet capture as evidence, what a pcap can and cannot prove, streams with tshark, log reliability and tampering, clock skew, time zones and a plaso super timeline, with a free container exercise. | learner | draft |
+| 5 | [Rate limiting at every layer, part 1: words, algorithms and what to count by](Rate-Limiting-at-Every-Layer-Part-1-Words-Algorithms-and-What-to-Count-By.md) | Part 1 of 4: the words, why rate limit, the four algorithms with Exercise 1, and what to count by with Exercise 2. | learner |  |
+| 6 | [Rate limiting at every layer, part 2: each layer and the lab setup](Rate-Limiting-at-Every-Layer-Part-2-Each-Layer-and-the-Lab-Setup.md) | Part 2 of 4: what to do at each level from DNS to the kernel, the cost to real people, observability and the free lab setup. | learner |  |
+| 7 | [Rate limiting at every layer, part 3: lab exercises 3 to 7](Rate-Limiting-at-Every-Layer-Part-3-Lab-Exercises-3-to-7.md) | Part 3 of 4: Exercises 3 to 7, 429 and Retry-After, connections, spoofed X-Forwarded-For, the evidence and the firewall layer. | learner |  |
+| 8 | [Rate limiting at every layer, part 4: quota, threat model and claims](Rate-Limiting-at-Every-Layer-Part-4-Quota-Threat-Model-and-Claims.md) | Part 4 of 4: the per-key quota exercise, build and break, the threat model, the checkpoint, common mistakes and the claims register. | learner |  |
+| 9 | [Plan for failure: blast radius and assuming breach](Plan-for-Failure-Blast-Radius-and-Assuming-Breach.md) | Blast radius, assume breach and defense in depth as one mindset question to ask of any system. | learner |  |
+| 10 | [Attack surface: list, shrink, measure](Attack-Surface-List-Shrink-Measure.md) | How to list every inbound port, address, account, token, dependency and person, how this project shrinks each, how to measure from outside, and what to log and alert on. | learner | draft |
+| 11 | [Attack surface map: layer by layer](Attack-Surface-Map-Layer-by-Layer.md) | The cloud account, Spacelift and CI, Doppler, Twingate, droplets, telemetry, edge and web tier: what to aim at, the control, the test, and what to log. | learner | draft |
+| 12 | [The DMZ and hardening an internet-facing host](The-DMZ-and-Hardening-a-Host-That-Faces-the-Internet.md) | What a DMZ is, what may talk to what in this project's unbuilt edge design, how to harden a public host, and what to log and alert on. | learner | draft |
+| 13 | [DMZ hardening checklist](DMZ-Hardening-Checklist.md) | A one-page printable checklist for hardening an internet-facing host, each line naming the repository check that covers it, plus what to log and what should alert. | learner | draft |
+| 14 | [Deception and honeypots: start here](Deception-and-Honeypots-Start-Here.md) | The hub for the deception track: what it covers, the three tracks of lessons and the safety rules that come first. | learner |  |
+| 15 | [What deception is](Deception-and-Honeypots-What-Deception-Is.md) | Lessons 1 and 2: decoys, lures, honeytokens and honeypots, and low versus high interaction; reading and paper exercises only. | learner | est. steps |
+| 16 | [Deception safety and law](Deception-and-Honeypots-Safety-and-Law.md) | Lesson 6: the eight minimums for running a decoy that attracts real attackers; read it before any hands-on lesson. Not legal advice. | learner | est. steps |
+| 17 | [Plant a canary token](Deception-and-Honeypots-Plant-a-Canary.md) | Lesson 3: build a local tripwire with a bait document, a link and a fake login and trip it yourself. | learner |  |
+| 18 | [Honeyfiles on a host you own](Deception-and-Honeypots-Honeyfiles-on-Your-Host.md) | Lesson 4: build a decoy file and a watcher that alerts when it is touched, on a host you own. | learner |  |
+| 19 | [Deception alerts in the SIEM](Deception-and-Honeypots-Alerts-in-the-SIEM.md) | Lesson 5: write detection logic over synthetic honeypot events and map it to ATT&CK, for learners wiring decoys into a SIEM. | learner |  |
+| 20 | [Design a honeynet](Deception-and-Honeypots-Design-a-Honeynet.md) | Lesson 10: design an isolated honeynet segment on paper and in a checker before installing anything, for home lab owners. | learner |  |
+| 21 | [T-Pot at home](Deception-and-Honeypots-T-Pot-at-Home.md) | Lesson 11: what the T-Pot honeypot bundle contains and how to keep it internal-only on your own hardware; nothing here was run. | learner | est. steps |
+| 22 | [Anatomy of a cloud honeypot](Deception-and-Honeypots-Cloud-Sensor-Anatomy.md) | Lesson 7: what a small internet-facing honeypot in your own cloud account needs to be safe; written from reading, nothing built. | learner | est. steps |
+| 23 | [Cloud Cowrie for a weekend](Deception-and-Honeypots-Cloud-Cowrie-Weekend.md) | Lesson 8: build, run and tear down a small Cowrie honeypot in your own cloud account for a fixed window; cloud steps were never run. | learner | est. steps |
+| 24 | [Read what arrived: Cowrie logs](Deception-and-Honeypots-Read-the-Sensor-Logs.md) | Lesson 9: read Cowrie logs with jq or PowerShell, count what visitors tried and spot a visitor who touched your decoy. | learner |  |
+| 25 | [A small example: the enterprise landscape](Small-Example-Enterprise-Landscape.md) | What this two-machine example leaves out and how a company would answer the same questions, for readers asking how it would be watched. | everyone |  |
+| 26 | [Logs, SIEM and detection basics](Logs-SIEM-and-Detection-Basics.md) | What a log, a metric, a trace and an alert are, and how a log line becomes a rule, for learners new to detection. | learner |  |
+| 27 | [Detection, Wazuh and the landscape](Detection-and-Monitoring-Wazuh-and-the-Landscape.md) | Detection after prevention fails, with Wazuh and the wider tool landscape; shipping logs is stage 2 and not built. | engineer | unbuilt |
+| 28 | [Wazuh SIEM and data pipelines](Wazuh-SIEM-and-Data-Pipelines.md) | What the Wazuh agent, server, indexer and dashboard each do and how a log line becomes an alert, with a free toy pipeline; the Wazuh parts were written from reading. | learner | est. steps |
+| 29 | [Detecting Tor, I2P and VPN on a network](Detecting-and-Managing-Tor-I2P-and-VPN-on-a-Network-the-Defenders-View.md) | Page 7 of the VPN, Tor and I2P series: where a network can watch, the public signals and their limits, list matching, blocking as a policy choice and a detection as a lead, with five diagrams and a free script. | learner | draft |
+| 30 | [Cloud telemetry: what and why](Cloud-Telemetry-What-and-Why.md) | Logs, metrics and traces, and why telemetry crosses a trust boundary; an unverified draft for engineers planning stage 2. | engineer | draft |
+| 31 | [Multiple sites and identity](Multiple-Sites-and-Identity.md) | What a site is, what breaks at two, and why a new site should be a settings file and not new code; an unverified draft for engineers. | engineer | draft |
+| 32 | [Telemetry crosses the trust boundary](Telemetry-Crosses-the-Trust-Boundary.md) | How telemetry moves between the cloud and the home SIEM without breaking the no-listener promise; an unverified draft for engineers. | engineer | draft |
+| 33 | [Reading a dashboard as an operator](Reading-a-Dashboard-as-an-Operator.md) | Ask what question each panel answers and what it would look like if the answer were bad; an unverified draft for operators. | operator | draft |
+| 34 | [Grafana basics from a blank page](Grafana-Basics-From-a-Blank-Page.md) | What a data source is, connecting Grafana to Prometheus, SQL and OpenSearch with a read-only account, then one panel and one alert; written from reading, not run. | builder | est. steps |
+| 35 | [Grafana dashboards](Grafana-Dashboards.md) | The three dashboards this repository ships and which question each answers; only tried with synthetic data. | operator |  |
+| 36 | [Lab: synthetic multi-site monitoring stack](Lab-Demo-Monitoring-Stack.md) | A hands-on synthetic multi-site monitoring stack where you predict what a silent site does, for builders. | builder |  |
+| 37 | [Build your own mini SOC](Build-Your-Own-Mini-SOC.md) | A springboard for building a small cloud security monitoring stack with a cost ceiling you set; an unverified draft for builders. | builder | draft |
+| 38 | [DFIR toolkits and live triage](DFIR-Toolkits-and-Live-Triage-SIFT-Velociraptor-KAPE-and-the-Incident-Response-Workflow.md) | SIFT, CAINE, Velociraptor, KAPE, FTK Imager and plaso from the owners' pages, live triage against dead-box imaging, an incident response workflow, and a free triage exercise on your own machine. | learner | draft |
+| 39 | [Stage 2 home-side runbook](Stage-2-Home-Side-Runbook.md) | What must exist at home before the cloud sends anything, for operators; the design is merged and nothing is applied. | operator | unbuilt |
+| 40 | [Open firmware and trustworthy hardware](Open-Firmware-and-Trustworthy-Hardware-coreboot-Heads-Nitrokey-and-Vendors-That-Ship-the-Intel-ME-Disabled.md) | What firmware is, coreboot, Heads with a Nitrokey, what a TPM and Secure Boot do not prove, and what Novacustom, System76, Purism and Tuxedo claim about the Intel ME, each dated, with a free read-only exercise. | learner | draft |
+| 41 | [Digital forensics foundations](Digital-Forensics-Foundations-Evidence-Handling-Chain-of-Custody-and-Order-of-Volatility.md) | Evidence handling, chain of custody and the order of volatility from RFC 3227, NIST SP 800-86 and SWGDE, with a free hash, image and verify exercise on a file you make. | learner | draft |
+| 42 | [Network, log and timeline forensics](Network-Log-and-Timeline-Forensics-Packet-Captures-Logs-and-Plaso.md) | Preserving a packet capture as evidence, what a pcap can and cannot prove, streams with tshark, log reliability and tampering, clock skew, time zones and a plaso super timeline, with a free container exercise. | learner | draft |
 
 ## Track 3: Privacy, anonymity and cryptocurrency
 

@@ -78,7 +78,7 @@ file does not match the manifest. -->
 
 - [Full list (8)](Contents.md#security-tools-and-threat-modeling)
 </details>
-<details><summary><b>Track 2: Defend and detect</b> (38)</summary>
+<details><summary><b>Track 2: Defend and detect</b> (42)</summary>
 
 - [Deception and honeypots](Deception-and-Honeypots-Start-Here.md)
 <details><summary>Network and host defense (9)</summary>
@@ -103,7 +103,7 @@ file does not match the manifest. -->
 - [Open firmware and trustworthy hardware](Open-Firmware-and-Trustworthy-Hardware-coreboot-Heads-Nitrokey-and-Vendors-That-Ship-the-Intel-ME-Disabled.md) (draft)
 </details>
 
-- [Full list (38)](Contents.md#track-2-defend-and-detect)
+- [Full list (42)](Contents.md#track-2-defend-and-detect)
 </details>
 <details><summary><b>Track 3: Privacy, anonymity and cryptocurrency</b> (20)</summary>
 
