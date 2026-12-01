@@ -43,9 +43,9 @@ A password manager is an encrypted file and a way to open it. Everything else (a
 
 | Idea | Where it is today | The gap this page fills |
 |---|---|---|
-| Why use a manager, what goes in it, what stays out | [Secrets from day one, step 1](Secrets-From-Day-One.md#step-1-a-password-manager-from-the-first-day) | How the vault is built and what a breach hands over. |
-| Master password length, MFA on the vault, recovery codes kept outside the vault | [The loop](Secrets-From-Day-One.md#the-loop-protecting-the-thing-that-protects-everything) | Not repeated here; this page starts where it stops. |
-| Bitwarden, 1Password and KeePassXC named, none recommended | [Several tools, no recommendation](Secrets-From-Day-One.md#several-tools-no-recommendation) | A worked example of one setup, with the tradeoffs of each piece. |
+| Why use a manager, what goes in it, what stays out | [Secrets from day one, step 1](Secrets-From-Day-One-Part-1-The-Rules-the-Tools-and-the-Threat-Model.md#step-1-a-password-manager-from-the-first-day) | How the vault is built and what a breach hands over. |
+| Master password length, MFA on the vault, recovery codes kept outside the vault | [The loop](Secrets-From-Day-One-Part-1-The-Rules-the-Tools-and-the-Threat-Model.md#the-loop-protecting-the-thing-that-protects-everything) | Not repeated here; this page starts where it stops. |
+| Bitwarden, 1Password and KeePassXC named, none recommended | [Several tools, no recommendation](Secrets-From-Day-One-Part-1-The-Rules-the-Tools-and-the-Threat-Model.md#several-tools-no-recommendation) | A worked example of one setup, with the tradeoffs of each piece. |
 | FIDO2/WebAuthn resists phishing through origin binding | [MFA, and why some MFA resists phishing](Enterprise-Identity-SSO-SAML-OIDC.md#mfa-and-why-some-mfa-resists-phishing) | What a passkey is, how synced and device-bound differ, and recovery. |
 | What a KDF is | [Glossary: key derivation function](Glossary.md), [Hashing, encryption and keys](Hashing-Encryption-and-Keys.md#passwords-are-a-special-case) | How a vault uses one, and what it buys you after a theft. |
 
@@ -125,13 +125,13 @@ Where it sits, from weakest to strongest:
 Use TOTP wherever a passkey is not offered; it is far better than nothing. Two choices to make on purpose:
 
 - **Where the seed lives.** Most managers can generate the codes for you (Bitwarden: "Generating TOTP codes is available with Premium or membership to a paid organization"; Proton's pricing page lists a built-in 2FA authenticator under its paid plan, not its free one; both read 2026-11-07). That is convenient and it puts both factors in one vault, so a stolen unlocked vault is both. A separate authenticator app keeps them apart, at the cost of one more thing to back up. Which side you take depends on what you are protecting; for an account that can reset others (your email), the separate place is the safer default (est.).
-- **Back up the seed, not only the code.** The code changes; the seed is the thing a new phone needs. Sites that give you recovery codes at setup are giving you the way out; keep them on paper, as [step 1](Secrets-From-Day-One.md#the-loop-protecting-the-thing-that-protects-everything) says.
+- **Back up the seed, not only the code.** The code changes; the seed is the thing a new phone needs. Sites that give you recovery codes at setup are giving you the way out; keep them on paper, as [step 1](Secrets-From-Day-One-Part-1-The-Rules-the-Tools-and-the-Threat-Model.md#the-loop-protecting-the-thing-that-protects-everything) says.
 
 ## Recovery
 
 Every secret you cannot reset needs a way back that does not depend on itself.
 
-- **Password manager:** hosted vendors differ. Bitwarden says it "has no way to access, retrieve, or reset your master password" (per the [Secrets page](Secrets-From-Day-One.md#several-tools-no-recommendation)); that is what zero-knowledge means for recovery, and it is why you set up a way back beforehand. With KeePassXC the recovery is a backup of the file plus whatever opens it (password, key file, hardware key).
+- **Password manager:** hosted vendors differ. Bitwarden says it "has no way to access, retrieve, or reset your master password" (per the [Secrets page](Secrets-From-Day-One-Part-1-The-Rules-the-Tools-and-the-Threat-Model.md#several-tools-no-recommendation)); that is what zero-knowledge means for recovery, and it is why you set up a way back beforehand. With KeePassXC the recovery is a backup of the file plus whatever opens it (password, key file, hardware key).
 - **Synced passkeys:** the sync service is the recovery. Lose every device and you recover through the account that syncs them, which is why that account needs its own MFA and its own recovery codes on paper.
 - **Device-bound passkeys:** register at least two keys on every account that matters, and keep the second one somewhere else.
 - **TOTP:** recovery codes, or the seed backed up.
@@ -150,11 +150,11 @@ A password manager helps a little with the first rows even without passkeys: aut
 
 ## What a manager does not protect
 
-- **A compromised device.** If malware runs on the machine, it can read the screen, log keystrokes (your master password), read the clipboard, read the vault from memory while it is unlocked, or steal the browser session after you sign in. The vault's encryption protects it at rest; it cannot protect it from the place it is being used. This is the same limit the [Secrets page](Secrets-From-Day-One.md#the-loop-protecting-the-thing-that-protects-everything) ends on, and the same one the [Enterprise identity page](Enterprise-Identity-SSO-SAML-OIDC.md#mfa-and-why-some-mfa-resists-phishing) gives for a stolen session: phishing-resistant is not theft-proof.
+- **A compromised device.** If malware runs on the machine, it can read the screen, log keystrokes (your master password), read the clipboard, read the vault from memory while it is unlocked, or steal the browser session after you sign in. The vault's encryption protects it at rest; it cannot protect it from the place it is being used. This is the same limit the [Secrets page](Secrets-From-Day-One-Part-1-The-Rules-the-Tools-and-the-Threat-Model.md#the-loop-protecting-the-thing-that-protects-everything) ends on, and the same one the [Enterprise identity page](Enterprise-Identity-SSO-SAML-OIDC.md#mfa-and-why-some-mfa-resists-phishing) gives for a stolen session: phishing-resistant is not theft-proof.
 - **A weak master password.** The cipher is AES-256 and the master password is `summer2024`. The KDF buys time; it does not buy a miracle.
 - **The accounts around it.** The email account that can reset the vault account, the phone number, the sync account. These are the doors beside the vault door.
 - **Your own copy of the secret.** A password pasted into a chat, a screenshot of a recovery code, a vault file synced to a service with a weak password.
-- **Machines and programs.** A program should read a secrets manager, not your vault ([why](Secrets-From-Day-One.md#what-goes-in-it-and-what-does-not)).
+- **Machines and programs.** A program should read a secrets manager, not your vault ([why](Secrets-From-Day-One-Part-1-The-Rules-the-Tools-and-the-Threat-Model.md#what-goes-in-it-and-what-does-not)).
 
 Protecting the file and the device it lives on (full-disk encryption, an encrypted backup, a locked screen) is the subject of [Disk and file encryption](Disk-and-File-Encryption-VeraCrypt-TrueCrypt-History-BitLocker-FileVault-and-LUKS.md).
 

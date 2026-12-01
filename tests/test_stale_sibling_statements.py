@@ -84,6 +84,61 @@ SPLIT_SECTIONS = (
 SPLIT_CODE_DIGEST = 'db67e0fb55f3727ed49b51e0783419f398bd96386d0f92ed851dcfadbeb5727d'
 
 
+# Record of the old single secrets-from-day-one page (issue #562), taken from the commit before the split
+# (show 637c573:docs/wiki/Secrets-From-Day-One.md).
+SD1_SPLIT_SECTIONS = (
+    ("The maintainer's rule, in his words", 8),
+    ('What you will be able to do', 10),
+    ('What the wiki already says (and the gap)', 11),
+    ('Why never hardcode', 1),
+    ('How far one pasted value travels', 9),
+    ('The order: people first, then machines', 7),
+    ('Step 1: a password manager, from the first day', 2),
+    ('What goes in it, and what does not', 2),
+    ('Several tools, no recommendation', 5),
+    ('The loop: protecting the thing that protects everything', 7),
+    ('Step 2: a secrets manager for machines', 2),
+    ('The vocabulary', 7),
+    ('One config and one short-lived token per asset', 9),
+    ('How a host gets its secret: the first-boot pattern', 6),
+    ('Injected at run time with doppler run', 4),
+    ('Step 3: the .env rules', 1),
+    ('Local development only', 6),
+    ("What a server's file may hold", 10),
+    ('Environment variables, files, or injected at run time', 6),
+    ('Secret scanning: three layers and their limits', 1),
+    ('Pre-commit, CI, and push protection', 7),
+    ('What scanners miss', 8),
+    ('Rotation, expiry and proving a value is dead', 9),
+    ('Proving the old value is dead', 7),
+    ('Least-privilege tokens', 7),
+    ('After a leak: revoke, rotate, look, then clean', 6),
+    ('Why deleting the file is not enough', 4),
+    ('Solo lab versus enterprise IAM', 9),
+    ('Who can actually touch your lab', 1),
+    ('Bots in the logs', 4),
+    ('The honest limits', 7),
+    ('Threat model of the secrets path', 13),
+    ('Hands-on: free and local', 2),
+    ('Setup', 13),
+    ('Exercise 1: plant a dummy secret and catch it', 199),
+    ('Exercise 2: .env, .env.example and .gitignore that work together', 60),
+    ('Exercise 3: environment, file or injected? Who can read each', 22),
+    ('Exercise 4: the leak drill (revoke, rotate, check, then clean)', 75),
+    ('Exercise 5: read an SSH auth log (the noise and the signal)', 96),
+    ('Clean up', 4),
+    ('Optional: your own Doppler account (free plan)', 2),
+    ('Cost and teardown (read first)', 12),
+    ('Steps', 25),
+    ('Build, break, detect, evade, defend', 6),
+    ('Flip the board', 27),
+    ('Checkpoint', 9),
+    ('Common mistakes', 11),
+    ('Claims register', 32),
+    ('Where to next', 1),
+)
+SD1_SPLIT_CODE_DIGEST = 'e1fa9aa01bfb91b765a820e35b2d8c9959116484c1e7460c5f6c43d5e8ef27c2'
+
 def lesson_text(stem: str) -> str:
     """The lesson's page and, when it was split into parts (issue #562), every part: stale phrases may sit in any."""
     paths = [WIKI / f"{stem}.md", *sorted(WIKI.glob(f"{stem}-Part-*.md"))]
@@ -164,3 +219,24 @@ def test_the_guard_bites():
     assert stale_phrases("their links may not resolve until the pages merge", ("may not resolve until",))
     assert not stale_phrases("their links resolve", ("may not resolve until",))
     assert "stem" not in set(LINK.findall("see [x](other.md)"))
+
+
+def test_the_secrets_lesson_still_holds_every_section_of_the_old_page_once():
+    """The parts are compared with a record of the pre-split page (git show 637c573:docs/wiki/Secrets-From-Day-One.md,
+    issue #562), not with themselves: a part that loses or repeats a section, an exercise or a code block fails."""
+    paths = sorted(WIKI.glob("Secrets-From-Day-One-Part-*.md"))
+    assert len(paths) == 4, "the split lesson has no parts"
+    texts = [page_text(p) for p in paths]
+    sections, digest = split_inventory(texts)
+    sections = [s for s in sections if "(from the Hands-on section" not in s[0]]  # headings the split added
+    assert tuple(sections) == SD1_SPLIT_SECTIONS
+    assert digest == SD1_SPLIT_CODE_DIGEST
+    assert sum(h.startswith("Exercise ") for h, _ in sections) == 5
+
+
+def test_the_secrets_inventory_bites_when_an_exercise_is_lost_or_repeated():
+    texts = [page_text(p) for p in sorted(WIKI.glob("Secrets-From-Day-One-Part-*.md"))]
+    lost = [texts[0], re.sub(r"### Exercise 2:.*", "", texts[1], flags=re.DOTALL), *texts[2:]]
+    assert split_inventory(lost) != split_inventory(texts)
+    repeated = [*texts, texts[2]]
+    assert split_inventory(repeated) != split_inventory(texts)
