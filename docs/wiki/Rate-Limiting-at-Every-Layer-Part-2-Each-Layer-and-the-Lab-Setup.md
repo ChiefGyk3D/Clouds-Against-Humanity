@@ -204,11 +204,11 @@ Layers fight if you let them.
 
 ## Only your own lab
 
-Everything above is for systems you own or are explicitly authorized to test. The exercises on this page run on your own computer and send traffic only to `127.0.0.1` or to a private network namespace with nothing else in it. Do not run a rate limit test, a "burst", a spoofed-header test or a load loop against a service you do not own: a public API's terms usually forbid it, it can look like an attack, it can get your address banned, and in many places it is a crime. If you want to see a vendor's limits, read their documentation, which is what the claims register records. The same applies to the public sites in the other exercises of this wiki: send each of them a handful of requests, not a loop.
+Everything above is for systems you own or are explicitly authorized to test. The exercises on this page run on your own computer and send traffic only to `127.0.0.1` or to a private network namespace with nothing else in it. Do not run a rate limit test, a "burst", a spoofed-header test or a load loop against a service you do not own: a public API's terms usually forbid it, it can look like an attack, it can get your address banned, and in many places it is a crime. If you want to see a vendor's limits, read their documentation, which is what the [claims register](Rate-Limiting-at-Every-Layer-Part-4-Quota-Threat-Model-and-Claims.md#claims-register) records. The same applies to the public sites in the other exercises of this wiki: send each of them a handful of requests, not a loop.
 
 ## Free path: a lab on your own computer
 
-All of this runs on one computer you own, uses no account and costs nothing. Exercises 1 and 2 above need only Python. The rest use a container with Nginx (Exercises 3 to 6), a Linux network namespace (Exercise 7) and Python again (Exercise 8). The reading and the exercises are free and always will be.
+All of this runs on one computer you own, uses no account and costs nothing. Exercises 1 and 2 (in [part 1](Rate-Limiting-at-Every-Layer-Part-1-Words-Algorithms-and-What-to-Count-By.md)) need only Python. The rest use a container with Nginx (Exercises 3 to 6), a Linux network namespace (Exercise 7) and Python again (Exercise 8). The reading and the exercises are free and always will be.
 
 ### Setup for the Nginx lab: files and a container
 

@@ -281,7 +281,7 @@ $RT logs rllab 2>&1 | grep '/dry' | grep -v warn | tail -3
 
 All five return `200`, and the log says `limit=REJECTED_DRY_RUN` for the four that **would** have been refused. This is how to try a limit on live traffic without risking a real user: watch what it would block, adjust, and only then turn it on.
 
-**Undo.** Nothing. To remove the lab, run the teardown line from the setup.
+**Undo.** Nothing. To remove the lab, run the teardown line from the [lab setup](Rate-Limiting-at-Every-Layer-Part-2-Each-Layer-and-the-Lab-Setup.md#setup-for-the-nginx-lab-files-and-a-container).
 
 ### Exercise 7: the firewall layer, in a private namespace
 
