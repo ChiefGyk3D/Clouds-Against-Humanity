@@ -3,8 +3,9 @@
 
 The size guideline is in docs/wiki-authoring.md. A page counts by its author text: the generated navigation and
 contents blocks are taken out (tests/wikitext.page_text), because they are not something an author writes or a reader
-scrolls past on purpose. Every page file in docs/wiki/ is checked, the generated Contents, _Sidebar and Home included;
-none of them is over the limit, so none is excluded.
+scrolls past on purpose. Every page file in docs/wiki/ is checked, the generated Contents, _Sidebar and Home included.
+The four allowlisted author pages in LONG_PAGES are the only exceptions; the generated files stay under the limit, so
+none is excluded.
 
 The allowlist holds the pages that were over the limit when the guideline was written, with their line counts.
 It only goes down:

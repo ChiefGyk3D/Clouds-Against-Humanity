@@ -28,15 +28,15 @@ Past the core path, the rest of the wiki is arranged as five numbered topic trac
 
 If you are new, read in this order and stop whenever you have what you came for.
 
-1. **Verified pages: the core path.** All 21 pages of [the core path](#the-core-path) carry no draft marker: none is an unverified draft, written from reading only, or about something not built. Read it top to bottom before anything else.
-2. **Verified pages: the paths that branch off it.** [Build it yourself](#build-it-yourself), [Security and threat modeling](#security-and-threat-modeling) and [Enterprise context](#enterprise-context) are also all verified pages. [Understand the design](#understand-the-design) is verified except one page about a planned staging environment. [Detection and monitoring](#detection-and-monitoring) is mixed: the first rows say what is and is not built, and most of the rest are marked in the title column.
+1. **Pages without draft markers: the core path.** None of the 21 pages of [the core path](#the-core-path) carries a draft marker in the manifest (unverified draft, written from reading, or not built). Read it top to bottom before anything else, and check each page's banner for its actual verification status.
+2. **Pages without draft markers: the paths that branch off it.** [Build it yourself](#build-it-yourself), [Security and threat modeling](#security-and-threat-modeling) and [Enterprise context](#enterprise-context) have no draft markers on any page. [Understand the design](#understand-the-design) has none except one page about a planned staging environment. Again, the banner on each page has the last word. [Detection and monitoring](#detection-and-monitoring) is mixed: the first rows say what is and is not built, and most of the rest are marked in the title column.
 3. **Drafts last.** [Other clouds](#other-clouds-unverified-drafts) is ten unverified drafts. Every page of [Track 3: Privacy, anonymity and cryptocurrency](Contents.md#track-3-privacy-anonymity-and-cryptocurrency) is an unverified draft too, and so are most of [Track 4: GRC and law](Contents.md#track-4-grc-and-law) and many of the other track pages. They are useful, and each says what it checked, but treat them as a first read, not as tested.
 
-**Where "verified" and "draft" come from.** I do not grade pages here. Each marker is copied from the page's own status banner into the `status` field of the navigation manifest in `docs/wiki/_nav/` (`draft` for "unverified draft", `est. steps` for steps written from reading and not run, `unbuilt` for something described but not built or not applied). A test keeps every draft banner and its manifest marker in step. A page with no marker makes none of those claims; it is not a promise that every command was run, so the banner at the top of the page still has the last word. [Contents](Contents.md) shows the marker beside every page. Counts from the manifest on 2026-12-01, out of 210 pages:
+**Where "verified" and "draft" come from.** I do not grade pages here. Each marker is copied from the page's own status banner into the `status` field of the navigation manifest in `docs/wiki/_nav/` (`draft` for "unverified draft", `est. steps` for steps written from reading and not run, `unbuilt` for something described but not built or not applied). One test checks a narrower thing: every page whose banner begins "unverified draft" carries the `draft` marker in the manifest (it does not check the other two markers, or that a marked page's banner says so). A page with no marker makes none of those claims; it is not a promise that every command was run, so the banner at the top of the page still has the last word. [Contents](Contents.md) shows the marker beside every page. Counts from the manifest on 2026-12-01, out of 210 pages:
 
 | Marker | Pages |
 |---|---|
-| none (verified) | 131 |
+| none (no draft marker) | 131 |
 | `draft` (unverified draft) | 68 |
 | `est. steps` (steps written from reading, not run) | 8 |
 | `unbuilt` (describes something not built or not applied) | 3 |
@@ -158,7 +158,7 @@ The exercise page tells you to stop after step 3 and read the threat model only 
 
 ## Detection and monitoring
 
-**Who it is for.** Someone asking how a company would watch this, what the lab does and does not detect today, and how to build a small cloud version of the watching. Rows 3 to 8 are unverified drafts, row 9 is partly verified against a synthetic lab only and row 10 is written from reading: written from the design, with the cloud-side stage 2 pieces built and merged but none of it applied or run.
+**Who it is for.** Someone asking how a company would watch this, what the lab does and does not detect today, and how to build a small cloud version of the watching. Rows 3 to 7 and 13 are unverified drafts, rows 2 and 8 describe things that are not applied, row 9 is partly verified against a synthetic lab only, rows 10 and 12 are written from reading, and rows 1, 11 and 14 carry no marker: written from the design, with the cloud-side stage 2 pieces built and merged but none of it applied or run.
 
 **Before you start.** The Threat model (core step 19), because the detection page starts from its residual-risk column. Rows 3 to 7 also lean on Twingate (core step 12) and, for the last one, the cost gate (core step 18).
 
@@ -171,7 +171,7 @@ The exercise page tells you to stop after step 3 and read the threat model only 
 | 5 | [Telemetry crosses the trust boundary (unverified draft)](Telemetry-Crosses-the-Trust-Boundary.md) | 15 min | You can explain why a one-port resource is not read-only and where the secrets still live. |
 | 6 | [Reading a dashboard as an operator (unverified draft)](Reading-a-Dashboard-as-an-Operator.md) | 15 min | You can say why `absent()` cannot find a silent site and what does. |
 | 7 | [Build your own mini SOC (unverified draft)](Build-Your-Own-Mini-SOC.md) | 20 min | You can fill the cost table for your own ceiling and name what each stage teaches. |
-| 8 | [Stage 2 home-side runbook (unverified draft)](Stage-2-Home-Side-Runbook.md) | 15 min | You can say what must exist at home, with a recorded negative test, before any cloud host sends a log. |
+| 8 | [Stage 2 home-side runbook (not applied)](Stage-2-Home-Side-Runbook.md) | 15 min | You can say what must exist at home, with a recorded negative test, before any cloud host sends a log. |
 | 9 | [Grafana dashboards (partly verified, synthetic lab only)](Grafana-Dashboards.md) | 10 min | You can say which of the three dashboards answers "is a site up", "is a droplet healthy" and "did anyone log in", and which panels' field names are still UNVERIFIED. |
 | 10 | [Grafana basics from a blank page (written from reading)](Grafana-Basics-From-a-Blank-Page.md) | 25 min | You can say what Save & test does not prove, why the database account must be read-only, and what a pending period is. |
 | 11 | [Lab: a synthetic multi-site monitoring stack](Lab-Demo-Monitoring-Stack.md) | 30 min, hands on | You predicted what a silent site does to each panel, then ran `silent-site` and compared. |
