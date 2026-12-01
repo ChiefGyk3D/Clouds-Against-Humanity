@@ -18,7 +18,7 @@
 
 ## The short version
 
-My recommendation is to learn and use an open tool first. This project does: it uses OpenTofu, and [How this repository uses it](OpenTofu-From-Zero.md#how-this-repository-uses-it) shows where. The reason is not that native tools are bad. The reason is that what you learn from an open tool carries to the next cloud, the next job and the next project, and what you learn from a native tool mostly does not.
+My recommendation is to learn and use an open tool first. This project does: it uses OpenTofu, and [How this repository uses it](OpenTofu-From-Zero-Part-4-Build-Break-Defend-the-Checkpoint-and-Claims.md#how-this-repository-uses-it) shows where. The reason is not that native tools are bad. The reason is that what you learn from an open tool carries to the next cloud, the next job and the next project, and what you learn from a native tool mostly does not.
 
 The catch, which gets its own section below: an open tool is portable, but the code you write with it is not. Moving a stack from one cloud to another is still a rewrite of every resource.
 
@@ -55,7 +55,7 @@ An **open** tool is one that is not tied to one cloud's API and whose source you
 
 | Tool | What it is | How you write it | Where state lives | Notes (read 2026-11-07) |
 |---|---|---|---|---|
-| **OpenTofu** | An infrastructure as code tool with a plan and apply workflow; a fork-compatible peer of Terraform | HCL ([Data formats](Data-Formats-JSON-YAML-HCL.md)) | A state file you control, local or in a backend you pick (see [Plans, state, drift and recovery](Plans-State-Drift-and-Recovery.md)) | opentofu.org says you can define "cloud and on-prem resources" and that providers exist for AWS, Azure, Google Cloud, Kubernetes, Helm, GitHub and more. Relationship to Terraform: [OpenTofu and Terraform](OpenTofu-From-Zero.md#opentofu-and-terraform) |
+| **OpenTofu** | An infrastructure as code tool with a plan and apply workflow; a fork-compatible peer of Terraform | HCL ([Data formats](Data-Formats-JSON-YAML-HCL.md)) | A state file you control, local or in a backend you pick (see [Plans, state, drift and recovery](Plans-State-Drift-and-Recovery.md)) | opentofu.org says you can define "cloud and on-prem resources" and that providers exist for AWS, Azure, Google Cloud, Kubernetes, Helm, GitHub and more. Relationship to Terraform: [OpenTofu and Terraform](OpenTofu-From-Zero-Part-1-Concepts-Install-and-Exercises-1-and-2.md#opentofu-and-terraform) |
 | **Pulumi** | An infrastructure as code SDK | TypeScript, Python, Go, .NET, Java, YAML or HCL | A backend (Pulumi's hosted service or one you run; est., not read in detail) | Pulumi's docs call it an "open source infrastructure as code SDK" that manages AWS, Azure, Google Cloud, Kubernetes "and thousands of cloud providers" |
 | **Crossplane** | A control plane framework that runs inside Kubernetes | Kubernetes resource files (YAML) | In the Kubernetes cluster's API (est., from how a control plane works) | The docs say it "extends Kubernetes" with new custom resources; the CNCF page says it moved to the Graduated level on October 28, 2025 |
 
@@ -97,7 +97,7 @@ Anyone who tells you that an open tool means "write once, run on any cloud" is s
 Open is my default. Here is where I would pick native, and say so.
 
 1. **Day-zero feature support.** Microsoft's Bicep page says Bicep "immediately supports all preview and GA versions for Azure services", because it targets the Azure resource providers directly (read 2026-11-07). A third-party provider has to add each new resource or setting, so a brand-new service can be missing from it for a while. I did not measure how long that gap is on any cloud, so treat how often it bites as **est.** If your work is "use the newest AWS or Azure service the week it ships", a native tool is the safer bet.
-2. **State the vendor holds for you.** Bicep's "no state files to manage" and CloudFormation's stacks mean there is no state file to lose, leak or lock. For a small team that has already lost a state file, that is a real benefit. The price is that you do not hold the state ([The state file in plain words](OpenTofu-From-Zero.md#the-state-file-in-plain-words) explains what you would be holding).
+2. **State the vendor holds for you.** Bicep's "no state files to manage" and CloudFormation's stacks mean there is no state file to lose, leak or lock. For a small team that has already lost a state file, that is a real benefit. The price is that you do not hold the state ([The state file in plain words](OpenTofu-From-Zero-Part-1-Concepts-Install-and-Exercises-1-and-2.md#the-state-file-in-plain-words) explains what you would be holding).
 3. **An organization mandate.** Some employers say "Azure means Bicep" or "AWS means CloudFormation", for support contracts, audit or training reasons. You may not get a vote. That is a good reason to learn the native tool as a second one. Knowing both makes you more useful, not less.
 4. **One cloud forever, and small.** If you know you will only ever use one cloud, the cross-cloud argument does not apply, and a native tool is a fair choice (est.). Be honest about the word "forever"; plans change.
 

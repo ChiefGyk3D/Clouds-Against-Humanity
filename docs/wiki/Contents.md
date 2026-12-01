@@ -6,7 +6,7 @@ page does not match the manifest. -->
 
 > Unfamiliar word or acronym? The [Glossary](Glossary.md) defines it.
 
-Every page of this wiki appears here once (206 pages), grouped by theme, with a line on what it is for and who it is for. If you do not know where to begin, take the numbered core path; [Reading order](Reading-Order.md) has the same pages with time estimates and checkpoints, and [Start here if you are new](Start-Here-If-You-Are-New.md) is the gentlest first page.
+Every page of this wiki appears here once (210 pages), grouped by theme, with a line on what it is for and who it is for. If you do not know where to begin, take the numbered core path; [Reading order](Reading-Order.md) has the same pages with time estimates and checkpoints, and [Start here if you are new](Start-Here-If-You-Are-New.md) is the gentlest first page.
 
 Some pages carry a status marker, copied from the page's own banner:
 
@@ -20,7 +20,7 @@ A page with no marker has no such banner. It may still say what was and was not 
 
 - [Start here](#start-here) (5)
 - [Core path: read in this order](#core-path-read-in-this-order) (21)
-- [Track 1: Foundations](#track-1-foundations) (51)
+- [Track 1: Foundations](#track-1-foundations) (55)
 - [Security tools and threat modeling](#security-tools-and-threat-modeling) (8)
 - [Track 2: Defend and detect](#track-2-defend-and-detect) (46)
 - [Track 3: Privacy, anonymity and cryptocurrency](#track-3-privacy-anonymity-and-cryptocurrency) (20)
@@ -71,7 +71,7 @@ A page with no marker has no such banner. It may still say what was and was not 
 
 ## Track 1: Foundations
 
-51 pages: 36 verified, 13 draft, 1 est. steps, 1 unbuilt
+55 pages: 40 verified, 13 draft, 1 est. steps, 1 unbuilt
 
 | Step | Page | What it is for and who it is for | Audience | Status |
 | --- | --- | --- | --- | --- |
@@ -107,25 +107,29 @@ A page with no marker has no such banner. It may still say what was and was not 
 | 30 | [Hardware security keys: YubiKey, Nitrokey, PIV](Hardware-Security-Keys-YubiKey-Nitrokey-Smart-Cards-and-PIV.md) | FIDO2, U2F, OTP, OpenPGP card and PIV in plain words, what YubiKey and Nitrokey do, two-key habits, and the YubiKey 5 side-channel flaw and the firmware that cannot be updated. | learner | draft |
 | 31 | [Data formats: JSON, YAML, HCL](Data-Formats-JSON-YAML-HCL.md) | How to recognize, read and write JSON, YAML and HCL and spot the classic mistakes, for readers before the code starts to look like noise. | learner |  |
 | 32 | [OpenTofu from zero](OpenTofu-From-Zero.md) | Lesson 1 of the infrastructure as code track: init, plan, apply and destroy on your own machine, for first-time users. | learner |  |
-| 33 | [OpenTofu plans, state, drift and recovery](Plans-State-Drift-and-Recovery.md) | Reading a plan like a reviewer, what state is, how drift happens and how to recover, for learners after OpenTofu from zero. | learner |  |
-| 34 | [Plans, state, drift and recovery, part 1: reading plans and state](Plans-State-Drift-and-Recovery-Part-1-Reading-Plans-and-State.md) | Part 1 of 4: reading a plan like a reviewer, what state is, drift, saved plans and the first two free exercises. | learner |  |
-| 35 | [Plans, state, drift and recovery, part 2: state, locking and drift exercises](Plans-State-Drift-and-Recovery-Part-2-State-Locking-and-Drift-Exercises.md) | Part 2 of 4: Exercises 3 to 7, a saved plan, the state file, locking, drift and the index shift. | learner |  |
-| 36 | [Plans, state, drift and recovery, part 3: moving and losing state](Plans-State-Drift-and-Recovery-Part-3-Moving-and-Losing-State.md) | Part 3 of 4: Exercises 8 to 10, rename and lost state, import, state rm and removed, lifecycle seat belts and -target. | learner |  |
-| 37 | [Plans, state, drift and recovery, part 4: the drill and the checkpoint](Plans-State-Drift-and-Recovery-Part-4-The-Drill-and-the-Checkpoint.md) | Part 4 of 4: the break-it drill, the optional bucket, the checkpoint and the claims register. | learner |  |
-| 38 | [Ansible: configuration management versus provisioning](Ansible-Configuration-Management-Versus-Provisioning.md) | What Ansible does that OpenTofu and cloud-init do not: agentless push over SSH, inventory, playbooks, idempotence, check mode, roles, Vault and ansible-pull, with a free playbook-run-twice exercise. | learner | draft |
-| 39 | [Native IaC versus open standards](Native-IaC-vs-Open-Standards-CloudFormation-ARM-Bicep-and-OpenTofu.md) | CloudFormation (AWS only), ARM and Bicep (Azure only), Google's Deployment Manager ending, against OpenTofu, Pulumi and Crossplane: the lock-in tradeoff, the limit of portable, and a free lint-only exercise. | learner | draft |
-| 40 | [Spacelift from zero](Spacelift-From-Zero.md) | What a hosted infrastructure runner adds to plan and apply, its plan limits and a first stack run and teardown, for learners. | learner |  |
-| 41 | [Build and destroy: one stack per service](Build-and-Destroy-Stack-Per-Service.md) | Why a bigger environment is split into one stack per service, with its costs and benefits, for learners finishing the infrastructure as code track. | learner |  |
-| 42 | [Build and destroy, part 1: why and how to split, the lab script](Build-and-Destroy-Stack-Per-Service-Part-1-Why-and-How-Stacks-Are-Split-and-the-Lab-Script.md) | Part 1 of 4: why one stack per service, layout, passing values, build and destroy order, tags, costs, lessons and the lab's Bash script. | learner |  |
-| 43 | [Build and destroy, part 2: the PowerShell lab and exercises 1 to 4](Build-and-Destroy-Stack-Per-Service-Part-2-The-PowerShell-Lab-and-Exercises-1-to-4.md) | Part 2 of 4: the PowerShell version of the lab and Exercises 1 to 4, predicting, building, destroying and five full cycles. | learner |  |
-| 44 | [Build and destroy, part 3: exercises 5 to 8 and the cloud lab](Build-and-Destroy-Stack-Per-Service-Part-3-Exercises-5-to-8-and-the-Cloud-Lab.md) | Part 3 of 4: Exercises 5 to 7 (wrong order, a forgotten resource, golden addresses) and the optional cloud lab with Exercise 8. | learner |  |
-| 45 | [Build and destroy, part 4: Spacelift, defend, claims register](Build-and-Destroy-Stack-Per-Service-Part-4-Spacelift-Break-Detect-Defend-and-Claims.md) | Part 4 of 4: the Spacelift option, build, break, detect, evade, defend, common mistakes and the claims register. | learner |  |
-| 46 | [Environments and promotion](Environments-and-Promotion-Dev-Staging-Production.md) | What local dev, staging and production are for, why each gets its own stack, secrets and cost ceiling, and how a change is promoted; staging is planned and not built. | engineer | unbuilt |
-| 47 | [LAMP and LEMP from zero](LAMP-and-LEMP-From-Zero.md) | What a web server, an application runtime and a database each do in a LAMP or LEMP stack, for readers who are new to web hosting. | learner |  |
-| 48 | [WordPress and PHP security, WAFs and static sites](WordPress-and-PHP-Security-WAF-and-Static-Sites.md) | Why plugins carry most of a WordPress site's risk, what to harden and what a web application firewall does; also why static sites often win. | learner |  |
-| 49 | [Static against dynamic: Hugo, WordPress and recon](Static-vs-Dynamic-Sites-Hugo-and-WordPress-and-Recon.md) | A static and a dynamic site that look the same, how to tell them apart from outside with curl, page source and WhatWeb, what each leaks, and a career note on public work. | learner | draft |
-| 50 | [WordPress at scale: CDN, WAF, caching and CI](WordPress-at-Scale-CDN-WAF-and-CI.md) | The path from one web server to a scaled design, with caches, a CDN, a WAF and a pipeline, for engineers who run web fleets. | engineer |  |
-| 51 | [Autoscaling and elasticity](Autoscaling-and-Elasticity-Scale-Out-Targets-Cooldowns-and-Cost-Caps.md) | Horizontal and vertical scaling, target tracking, step and scheduled policies, cooldowns, flapping, stateless design, health checks, scale to zero, Kubernetes HPA, cost caps and a free local load test. | learner | draft |
+| 33 | [OpenTofu from zero, part 1: concepts, install, exercises 1 and 2](OpenTofu-From-Zero-Part-1-Concepts-Install-and-Exercises-1-and-2.md) | Part 1 of 4: what infrastructure as code is, installing OpenTofu, the lifecycle, reading a plan, state, count and for_each, modules, tests, OpenTofu and Terraform, and the first two exercises. | learner |  |
+| 34 | [OpenTofu from zero, part 2: exercises 3 to 6](OpenTofu-From-Zero-Part-2-Exercises-3-to-6-Plan-Symbols-State-Count-and-Modules.md) | Part 2 of 4: the plan symbols, the state file and its secrets, count against for_each, and a module with a mock-provider test. | learner |  |
+| 35 | [OpenTofu from zero, part 3: exercise 7, build and destroy a bunch](OpenTofu-From-Zero-Part-3-Exercise-7-Build-and-Destroy-a-Bunch.md) | Part 3 of 4: the centerpiece, ten build and destroy cycles with an empty state proven each time, and the optional own-account pointer. | learner |  |
+| 36 | [OpenTofu from zero, part 4: build, break, defend, checkpoint, claims](OpenTofu-From-Zero-Part-4-Build-Break-Defend-the-Checkpoint-and-Claims.md) | Part 4 of 4: the build, break, detect, evade, defend loop, how this repository uses OpenTofu, the checkpoint and the claims register. | learner |  |
+| 37 | [OpenTofu plans, state, drift and recovery](Plans-State-Drift-and-Recovery.md) | Reading a plan like a reviewer, what state is, how drift happens and how to recover, for learners after OpenTofu from zero. | learner |  |
+| 38 | [Plans, state, drift and recovery, part 1: reading plans and state](Plans-State-Drift-and-Recovery-Part-1-Reading-Plans-and-State.md) | Part 1 of 4: reading a plan like a reviewer, what state is, drift, saved plans and the first two free exercises. | learner |  |
+| 39 | [Plans, state, drift and recovery, part 2: state, locking and drift exercises](Plans-State-Drift-and-Recovery-Part-2-State-Locking-and-Drift-Exercises.md) | Part 2 of 4: Exercises 3 to 7, a saved plan, the state file, locking, drift and the index shift. | learner |  |
+| 40 | [Plans, state, drift and recovery, part 3: moving and losing state](Plans-State-Drift-and-Recovery-Part-3-Moving-and-Losing-State.md) | Part 3 of 4: Exercises 8 to 10, rename and lost state, import, state rm and removed, lifecycle seat belts and -target. | learner |  |
+| 41 | [Plans, state, drift and recovery, part 4: the drill and the checkpoint](Plans-State-Drift-and-Recovery-Part-4-The-Drill-and-the-Checkpoint.md) | Part 4 of 4: the break-it drill, the optional bucket, the checkpoint and the claims register. | learner |  |
+| 42 | [Ansible: configuration management versus provisioning](Ansible-Configuration-Management-Versus-Provisioning.md) | What Ansible does that OpenTofu and cloud-init do not: agentless push over SSH, inventory, playbooks, idempotence, check mode, roles, Vault and ansible-pull, with a free playbook-run-twice exercise. | learner | draft |
+| 43 | [Native IaC versus open standards](Native-IaC-vs-Open-Standards-CloudFormation-ARM-Bicep-and-OpenTofu.md) | CloudFormation (AWS only), ARM and Bicep (Azure only), Google's Deployment Manager ending, against OpenTofu, Pulumi and Crossplane: the lock-in tradeoff, the limit of portable, and a free lint-only exercise. | learner | draft |
+| 44 | [Spacelift from zero](Spacelift-From-Zero.md) | What a hosted infrastructure runner adds to plan and apply, its plan limits and a first stack run and teardown, for learners. | learner |  |
+| 45 | [Build and destroy: one stack per service](Build-and-Destroy-Stack-Per-Service.md) | Why a bigger environment is split into one stack per service, with its costs and benefits, for learners finishing the infrastructure as code track. | learner |  |
+| 46 | [Build and destroy, part 1: why and how to split, the lab script](Build-and-Destroy-Stack-Per-Service-Part-1-Why-and-How-Stacks-Are-Split-and-the-Lab-Script.md) | Part 1 of 4: why one stack per service, layout, passing values, build and destroy order, tags, costs, lessons and the lab's Bash script. | learner |  |
+| 47 | [Build and destroy, part 2: the PowerShell lab and exercises 1 to 4](Build-and-Destroy-Stack-Per-Service-Part-2-The-PowerShell-Lab-and-Exercises-1-to-4.md) | Part 2 of 4: the PowerShell version of the lab and Exercises 1 to 4, predicting, building, destroying and five full cycles. | learner |  |
+| 48 | [Build and destroy, part 3: exercises 5 to 8 and the cloud lab](Build-and-Destroy-Stack-Per-Service-Part-3-Exercises-5-to-8-and-the-Cloud-Lab.md) | Part 3 of 4: Exercises 5 to 7 (wrong order, a forgotten resource, golden addresses) and the optional cloud lab with Exercise 8. | learner |  |
+| 49 | [Build and destroy, part 4: Spacelift, defend, claims register](Build-and-Destroy-Stack-Per-Service-Part-4-Spacelift-Break-Detect-Defend-and-Claims.md) | Part 4 of 4: the Spacelift option, build, break, detect, evade, defend, common mistakes and the claims register. | learner |  |
+| 50 | [Environments and promotion](Environments-and-Promotion-Dev-Staging-Production.md) | What local dev, staging and production are for, why each gets its own stack, secrets and cost ceiling, and how a change is promoted; staging is planned and not built. | engineer | unbuilt |
+| 51 | [LAMP and LEMP from zero](LAMP-and-LEMP-From-Zero.md) | What a web server, an application runtime and a database each do in a LAMP or LEMP stack, for readers who are new to web hosting. | learner |  |
+| 52 | [WordPress and PHP security, WAFs and static sites](WordPress-and-PHP-Security-WAF-and-Static-Sites.md) | Why plugins carry most of a WordPress site's risk, what to harden and what a web application firewall does; also why static sites often win. | learner |  |
+| 53 | [Static against dynamic: Hugo, WordPress and recon](Static-vs-Dynamic-Sites-Hugo-and-WordPress-and-Recon.md) | A static and a dynamic site that look the same, how to tell them apart from outside with curl, page source and WhatWeb, what each leaks, and a career note on public work. | learner | draft |
+| 54 | [WordPress at scale: CDN, WAF, caching and CI](WordPress-at-Scale-CDN-WAF-and-CI.md) | The path from one web server to a scaled design, with caches, a CDN, a WAF and a pipeline, for engineers who run web fleets. | engineer |  |
+| 55 | [Autoscaling and elasticity](Autoscaling-and-Elasticity-Scale-Out-Targets-Cooldowns-and-Cost-Caps.md) | Horizontal and vertical scaling, target tracking, step and scheduled policies, cooldowns, flapping, stateless design, health checks, scale to zero, Kubernetes HPA, cost caps and a free local load test. | learner | draft |
 
 ## Security tools and threat modeling
 

@@ -139,6 +139,39 @@ SD1_SPLIT_SECTIONS = (
 )
 SD1_SPLIT_CODE_DIGEST = 'e1fa9aa01bfb91b765a820e35b2d8c9959116484c1e7460c5f6c43d5e8ef27c2'
 
+# Record of the old single OpenTofu-from-zero page (issue #562), taken from the commit before the split
+# (show 28d6856:docs/wiki/OpenTofu-From-Zero.md).
+OT_SPLIT_SECTIONS = (
+    ('What you will be able to do', 11),
+    ('The free path and the optional own-account path', 5),
+    ('What infrastructure as code is, and why', 7),
+    ('Install OpenTofu', 13),
+    ('The parts of a configuration', 12),
+    ('The lifecycle: init, fmt, validate, plan, apply, destroy', 12),
+    ('How to read a plan', 10),
+    ('The state file in plain words', 6),
+    ('Many copies: count and for_each', 4),
+    ('Modules at beginner level', 1),
+    ('Tests without building anything: tofu test and mock providers', 1),
+    ('OpenTofu and Terraform', 6),
+    ('Hands-on: free exercises', 2),
+    ('Exercise 1: check the install', 14),
+    ('Exercise 2: your first init, fmt, validate, plan, apply, destroy', 143),
+    ('Exercise 3: read the plan symbols', 49),
+    ('Exercise 4: the state file, and why it can hold secrets', 50),
+    ('Exercise 5: count against for_each', 50),
+    ('Exercise 6: a module, and a test with a mock provider', 80),
+    ('Exercise 7 (centerpiece): build and destroy a bunch', 208),
+    ('Optional: your own account', 1),
+    ('Build it, break it, detect it, defend it', 48),
+    ('Flip the board', 4),
+    ('How this repository uses it', 6),
+    ('Checkpoint', 8),
+    ('Claims register', 15),
+    ('Where to next', 5),
+)
+OT_SPLIT_CODE_DIGEST = '7c2c8279586041dfa3335df5b5c3900d6cdbb6046b38ac4788862e600d94e777'
+
 def lesson_text(stem: str) -> str:
     """The lesson's page and, when it was split into parts (issue #562), every part: stale phrases may sit in any."""
     paths = [WIKI / f"{stem}.md", *sorted(WIKI.glob(f"{stem}-Part-*.md"))]
@@ -237,6 +270,27 @@ def test_the_secrets_lesson_still_holds_every_section_of_the_old_page_once():
 def test_the_secrets_inventory_bites_when_an_exercise_is_lost_or_repeated():
     texts = [page_text(p) for p in sorted(WIKI.glob("Secrets-From-Day-One-Part-*.md"))]
     lost = [texts[0], re.sub(r"### Exercise 2:.*", "", texts[1], flags=re.DOTALL), *texts[2:]]
+    assert split_inventory(lost) != split_inventory(texts)
+    repeated = [*texts, texts[2]]
+    assert split_inventory(repeated) != split_inventory(texts)
+
+
+def test_the_opentofu_lesson_still_holds_every_section_of_the_old_page_once():
+    """The parts are compared with a record of the pre-split page (git show 28d6856:docs/wiki/OpenTofu-From-Zero.md,
+    issue #562), not with themselves: a part that loses or repeats a section, an exercise or a code block fails."""
+    paths = sorted(WIKI.glob("OpenTofu-From-Zero-Part-*.md"))
+    assert len(paths) == 4, "the split lesson has no parts"
+    texts = [page_text(p) for p in paths]
+    sections, digest = split_inventory(texts)
+    sections = [s for s in sections if "(from the Hands-on section" not in s[0]]  # headings the split added
+    assert tuple(sections) == OT_SPLIT_SECTIONS
+    assert digest == OT_SPLIT_CODE_DIGEST
+    assert sum(h.startswith("Exercise ") for h, _ in sections) == 7
+
+
+def test_the_opentofu_inventory_bites_when_an_exercise_is_lost_or_repeated():
+    texts = [page_text(p) for p in sorted(WIKI.glob("OpenTofu-From-Zero-Part-*.md"))]
+    lost = [texts[0], re.sub(r"### Exercise 5:.*?(?=### Exercise 6:)", "", texts[1], flags=re.DOTALL), *texts[2:]]
     assert split_inventory(lost) != split_inventory(texts)
     repeated = [*texts, texts[2]]
     assert split_inventory(repeated) != split_inventory(texts)
