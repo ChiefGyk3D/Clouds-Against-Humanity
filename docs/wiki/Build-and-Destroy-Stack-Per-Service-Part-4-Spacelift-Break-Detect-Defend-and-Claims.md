@@ -25,7 +25,7 @@ The same loop as the [labs](Labs-Break-It-on-Purpose.md), applied to a resource 
 
 **Evade.** A resource that does not carry the tag: `handmade.txt`. In a cloud it is a droplet made in the console, a resource whose provider does not support tags, a resource a script created with a typo in the tag, or a resource somebody deliberately left untagged. The tag audit does not find it. This is not an attack technique in any sense that needs a target; it is the ordinary way a clean-looking account is not clean, and an attacker who creates infrastructure in an account they have taken over has the same preference for not carrying your tags. Nothing here shows how to do that to anyone else's account.
 
-**Defend.** Three layers, none sufficient alone.
+**Defend.** Four layers, none sufficient alone.
 
 - **Make untagged creation hard.** Where the platform has an organization-wide tag policy or a policy-as-code check, require the tag at creation (check whether your provider offers one; I did not verify DigitalOcean here, est.). In this project the equivalent is CI: the cost gate refuses a stack with no manifest and an unpriced billable resource type, and the plan policy refuses to delete a protected resource.
 - **Inventory the whole account, not only the tag.** List everything and explain each line. The lab's `audit.sh` does this for the folder. For a cloud account, the read-only listings in [Teardown checklist](Teardown-Checklist.md#3-prove-zero-billable-resources).
