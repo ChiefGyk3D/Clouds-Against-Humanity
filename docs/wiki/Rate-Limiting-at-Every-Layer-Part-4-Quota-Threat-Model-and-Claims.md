@@ -180,7 +180,7 @@ None of this is a reason not to limit. It is the reason limits come in layers, w
 
 You built the limiter. Now do the other two jobs.
 
-**The attacker.** You have permission to test your own lab (and only that). The owner runs "two requests a second per address" at a login path, with an account lockout at ten failures. List four ways to get more guesses in, and for each one thing the defender can watch to catch it anyway. (Answers below.)
+**The attacker.** You have permission to test your own lab (and only that). The owner runs "two requests a second per address" at a login path, with an account lockout at ten failures. List at least four ways to get more guesses in, and for each one thing the defender can watch to catch it anyway. (Answers below.)
 
 <details>
 <summary>What to find</summary>
