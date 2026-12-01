@@ -21,6 +21,12 @@ WIKI = ROOT / "docs" / "wiki"
 STEM = "Plans-State-Drift-and-Recovery"
 SERIES = "Plans, state, drift and recovery"
 MAX_PART_LINES = 450
+PARTS = (
+    f"{STEM}-Part-1-Reading-Plans-and-State",
+    f"{STEM}-Part-2-State-Locking-and-Drift-Exercises",
+    f"{STEM}-Part-3-Moving-and-Losing-State",
+    f"{STEM}-Part-4-The-Drill-and-the-Checkpoint",
+)
 LINK = re.compile(r"\]\(([A-Za-z0-9_-]+)\.md(?:#([^)]*))?\)")
 
 
@@ -28,12 +34,12 @@ def part_names(wiki: Path) -> list[str]:
     return sorted(p.stem for p in wiki.glob(f"{STEM}-Part-*.md"))
 
 
-def split_problems(wiki: Path, cap: int = MAX_PART_LINES) -> list[str]:
-    """Every way the split is broken: no parts, a part the hub does not list, a long part, a part with no way back."""
+def split_problems(wiki: Path, cap: int = MAX_PART_LINES, expected: tuple[str, ...] = PARTS) -> list[str]:
+    """Every way the split is broken: a part missing or extra, one the hub does not list, a long part, no way back."""
     parts = part_names(wiki)
-    if len(parts) < 3:
-        return [f"{len(parts)} parts; the split needs at least 3"]
     problems = []
+    if tuple(parts) != tuple(sorted(expected)):
+        problems.append(f"parts are {parts}, expected {sorted(expected)}")
     hub = page_text(wiki / f"{STEM}.md")
     linked = [name for name, _ in LINK.findall(hub)]
     for name in parts:
@@ -49,7 +55,7 @@ def split_problems(wiki: Path, cap: int = MAX_PART_LINES) -> list[str]:
 
 
 def test_the_hub_lists_every_part_and_each_part_is_short():
-    assert len(part_names(WIKI)) >= 3
+    assert part_names(WIKI) == sorted(PARTS)
     assert split_problems(WIKI) == []
 
 
@@ -66,7 +72,7 @@ def test_the_manifest_holds_hub_and_parts_as_one_series_hub_first():
     m = gwn.read_manifest(ROOT)
     group = next(g["id"] for g in gwn.groups_of(m) if any(e["page"] == STEM for e in gwn.entries(m, g["id"])))
     rows = [e for e in gwn.entries(m, group) if e.get("series") == SERIES]
-    assert [e["page"] for e in rows] == [STEM, *part_names(WIKI)]
+    assert [e["page"] for e in rows] == [STEM, *PARTS]
 
 
 def test_the_split_check_bites(tmp_path):
@@ -76,10 +82,12 @@ def test_the_split_check_bites(tmp_path):
         (wiki / f"{name}.md").write_text(f"# t\n\n{body}\n[hub]({STEM}.md)\n", encoding="utf-8")
     hub = "\n".join(f"- [p]({STEM}-Part-{i}-X.md)" for i in (1, 2, 3))
     (wiki / f"{STEM}.md").write_text(f"# hub\n\n{hub}\n", encoding="utf-8")
-    assert split_problems(wiki) == []
+    fake = tuple(f"{STEM}-Part-{i}-X" for i in (1, 2, 3))
+    assert split_problems(wiki, expected=fake) == []
+    assert any("expected" in p for p in split_problems(wiki, expected=(*fake, f"{STEM}-Part-4-X")))
     (wiki / f"{STEM}-Part-2-X.md").write_text("\n".join(["line"] * 500) + f"\n[hub]({STEM}.md)\n", encoding="utf-8")
-    assert any("over" in p for p in split_problems(wiki))
+    assert any("over" in p for p in split_problems(wiki, expected=fake))
     (wiki / f"{STEM}.md").write_text(f"# hub\n\n- [p]({STEM}-Part-1-X.md)\n", encoding="utf-8")
-    assert any("does not list" in p for p in split_problems(wiki))
+    assert any("does not list" in p for p in split_problems(wiki, expected=fake))
     (wiki / f"{STEM}-Part-3-X.md").write_text("# t\n", encoding="utf-8")
-    assert any("does not link back" in p for p in split_problems(wiki))
+    assert any("does not link back" in p for p in split_problems(wiki, expected=fake))

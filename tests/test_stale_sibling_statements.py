@@ -8,6 +8,7 @@ gone, and each page that named its siblings in plain text must link them to a fi
 lesson test have their checks there; these are the pages that had none.
 """
 
+import hashlib
 import re
 from pathlib import Path
 
@@ -39,6 +40,50 @@ STALE = {
 TRACK = ("OpenTofu-From-Zero", "Plans-State-Drift-and-Recovery", "Build-and-Destroy-Stack-Per-Service")
 
 
+# Record of the old single page (before the split into parts, issue #562), taken from the commit before it.
+SPLIT_SECTIONS = (
+    ('What you will be able to do', 8),
+    ('Where this project already touches these ideas (and the gaps)', 9),
+    ('Two paths through this page', 3),
+    ('Reading a plan like a reviewer', 1),
+    ('The five outcomes and the symbols', 10),
+    ('"Forces replacement": the part beginners miss', 3),
+    ('What a no-op looks like', 5),
+    ('The discard decision rule', 7),
+    ('Who may approve what', 6),
+    ('State: the record, the map and the secret', 0),
+    ('What state is', 2),
+    ('Where it lives', 1),
+    ('Why teams use remote state', 8),
+    ('Locking', 1),
+    ('Why state holds secrets', 1),
+    ('Drift', 11),
+    ('Changing the map without changing the world', 9),
+    ('`-target`: a last resort', 1),
+    ('Lifecycle settings that act as seat belts', 4),
+    ('Four classic disasters (concept level)', 7),
+    ('Saved plans, and why CI applies the file', 5),
+    ('Hands-on: free exercises', 6),
+    ('Exercise 1: read a create plan, and a no-op', 75),
+    ('Exercise 2: update in place versus replace', 30),
+    ('Exercise 3: a saved plan, a reviewer script and a stale plan', 37),
+    ('Exercise 4: look at the state, and find the secret in it', 52),
+    ('Exercise 5: locking, from two terminals', 56),
+    ('Exercise 6: create drift, see it, then revert and accept', 34),
+    ('Exercise 7: the index shift', 143),
+    ('Exercise 8: rename, and lost state', 131),
+    ('Exercise 9: import, `state rm` and `removed`', 107),
+    ('Exercise 10: lifecycle seat belts, and `-target`', 107),
+    ('Exercise 11: the drill (break it on purpose, recover from a state copy)', 103),
+    ('Optional: put the scratch state in a bucket of your own', 21),
+    ('Build it, break it, detect it, evade it, defend it', 7),
+    ('Checkpoint', 10),
+    ('Claims register', 26),
+    ('Where to next', 2),
+)
+SPLIT_CODE_DIGEST = 'db67e0fb55f3727ed49b51e0783419f398bd96386d0f92ed851dcfadbeb5727d'
+
+
 def lesson_text(stem: str) -> str:
     """The lesson's page and, when it was split into parts (issue #562), every part: stale phrases may sit in any."""
     paths = [WIKI / f"{stem}.md", *sorted(WIKI.glob(f"{stem}-Part-*.md"))]
@@ -66,12 +111,53 @@ def test_spacelift_from_zero_links_the_other_lessons_of_its_track():
         assert (WIKI / f"{stem}.md").is_file(), stem
 
 
-def test_a_split_lesson_is_checked_in_every_part():
-    assert len(list(WIKI.glob("Plans-State-Drift-and-Recovery-Part-*.md"))) >= 3, "the split lesson has no parts"
-    whole = lesson_text("Plans-State-Drift-and-Recovery")
-    for path in WIKI.glob("Plans-State-Drift-and-Recovery-Part-*.md"):
-        assert page_text(path) in whole, path.name
-    assert "Exercise 11" in whole and "Claims register" in whole, "the last part is not read"
+def split_inventory(texts: list[str]) -> tuple[list[tuple[str, int]], str]:
+    """Each `##`/`###` heading outside a code fence with its count of non-blank lines, and a digest of every fenced line.
+
+    Lines before a page's first heading (its title, links and banners) belong to no section."""
+    sections: list[list] = []
+    code: list[str] = []
+    for text in texts:
+        current = None
+        fence = False
+        for line in text.splitlines():
+            if line.startswith("```"):
+                fence = not fence
+                if current is not None:
+                    code.append(line)
+                    current[1] += 1
+                continue
+            heading = None if fence else re.match(r"^#{2,3} (.+)$", line)
+            if heading:
+                current = [heading.group(1), 0]
+                sections.append(current)
+                continue
+            if current is not None:
+                current[1] += 1 if line.strip() else 0
+                if fence:
+                    code.append(line)
+    return [(h, n) for h, n in sections], hashlib.sha256("\n".join(code).encode()).hexdigest()
+
+
+def test_the_split_lesson_still_holds_every_section_of_the_old_page_once():
+    """The parts are compared with a record of the pre-split page (git show ce040cc:docs/wiki/Plans-State-Drift-and-Recovery.md,
+    issue #562), not with themselves: a part that loses or repeats a section, an exercise or a code block fails."""
+    paths = sorted(WIKI.glob("Plans-State-Drift-and-Recovery-Part-*.md"))
+    assert len(paths) == 4, "the split lesson has no parts"
+    texts = [page_text(p) for p in paths]
+    sections, digest = split_inventory(texts)
+    sections = [s for s in sections if "(from the Hands-on section" not in s[0]]  # headings the split added
+    assert tuple(sections) == SPLIT_SECTIONS
+    assert digest == SPLIT_CODE_DIGEST
+    assert sum(h.startswith("Exercise ") for h, _ in sections) == 11
+
+
+def test_the_split_inventory_bites_when_an_exercise_is_lost_or_repeated():
+    texts = [page_text(p) for p in sorted(WIKI.glob("Plans-State-Drift-and-Recovery-Part-*.md"))]
+    lost = [texts[0], re.sub(r"### Exercise 5:.*?(?=### Exercise 6:)", "", texts[1], flags=re.DOTALL), *texts[2:]]
+    assert split_inventory(lost) != split_inventory(texts)
+    repeated = [*texts, texts[0]]
+    assert split_inventory(repeated) != split_inventory(texts)
 
 
 def test_the_guard_bites():
