@@ -320,5 +320,3 @@ Everything is also collected at **[support.chiefgyk3d.com](https://support.chief
 </div>
 
 <div align="center"><sub>Made with ❤️ by <a href="https://github.com/ChiefGyk3D">ChiefGyk3D</a></sub></div>
-
-Ben was here

@@ -49,5 +49,3 @@ Do these by hand in the DigitalOcean console and the password manager before the
 ## 6. Rollback
 
 Before confirming, discard the Spacelift run and nothing changes. After apply, run `destroy` on the stack. Nothing here costs money, so leaving it in place is also safe.
-
-Hello there "Obi-Wan Kenobi
