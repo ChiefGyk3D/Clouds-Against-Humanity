@@ -26,6 +26,27 @@ run "rejects_public_range" {
   expect_failures = [var.ip_range]
 }
 
+# 172.16.0.0/12 ends at 172.31.255.255, so the two /24s either side of that
+# edge pin the boundary: the last private one passes, the first public one fails.
+run "accepts_the_last_private_172_range" {
+  command = plan
+  variables {
+    ip_range = "172.31.0.0/24"
+  }
+  assert {
+    condition     = digitalocean_vpc.this.ip_range == "172.31.0.0/24"
+    error_message = "172.31.0.0/24 is inside 172.16.0.0/12 and must be accepted."
+  }
+}
+
+run "rejects_the_first_public_range_after_172_16_slash_12" {
+  command = plan
+  variables {
+    ip_range = "172.32.0.0/24"
+  }
+  expect_failures = [var.ip_range]
+}
+
 run "rejects_malformed_range" {
   command = plan
   variables {
