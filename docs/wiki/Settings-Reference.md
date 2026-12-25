@@ -178,7 +178,7 @@ Stack variables are the settings you set per site. Module variables are filled i
 |---|---|---|---|---|---|---|---|
 | `layer`<br>Stack layer, used in names (for example foundation). | `string` | required | none | set by the calling stack (not a user setting) | `foundation` | public | exists |
 | `region`<br>DigitalOcean region slug. | `string` | required | none | set by the calling stack (not a user setting) | `tor1` | public | exists |
-| `ip_range`<br>Private IPv4 CIDR for the VPC. | `string` | required | valid CIDR in 10/8, 172.16/12 or 192.168/16 | set by the calling stack (not a user setting) | `10.99.0.0/24` | private (not a credential, but identifies the owner) | exists |
+| `ip_range`<br>Private IPv4 CIDR for the VPC. | `string` | required | private IPv4 CIDR (10/8, 172.16/12 or 192.168/16); the network address; prefix length between /16 and /28 | set by the calling stack (not a user setting) | `10.99.0.0/24` | private (not a credential, but identifies the owner) | exists |
 | `resource_key`<br>Key used in resource names in place of region; empty means region. Set by the calling stack from its resource_key. | `string` | `""` | empty, or ^[a-z][a-z0-9-]{1,23}\$ | set by the calling stack (not a user setting) | `tor1` | public | exists |
 
 ### modules/firewall

@@ -1447,7 +1447,7 @@
         "type": "string",
         "description": "Private IPv4 CIDR for the VPC.",
         "required": true,
-        "validation": "valid CIDR in 10/8, 172.16/12 or 192.168/16",
+        "validation": "private IPv4 CIDR (10/8, 172.16/12 or 192.168/16); the network address; prefix length between /16 and /28",
         "set_where": "set by the calling stack (not a user setting)",
         "example": "10.99.0.0/24",
         "sensitivity": "private",
